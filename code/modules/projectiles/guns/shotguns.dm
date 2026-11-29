@@ -131,9 +131,9 @@
 	slot = ATTACHMENT_SLOT_UNDER
 	attach_delay = 3 SECONDS
 	detach_delay = 3 SECONDS
-	gun_features_flags = parent::gun_features_flags|GUN_IS_ATTACHMENT|GUN_ATTACHMENT_FIRE_ONLY
+	gun_features_flags = parent_type::gun_features_flags|GUN_IS_ATTACHMENT|GUN_ATTACHMENT_FIRE_ONLY
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
-	damage_mult = 0.6 // 40% less damage, but MUCH higher falloff.
+	damage_mult = 0.6
 	scatter = 3
 	fire_delay = 2 SECONDS
 	pixel_shift_x = 14
