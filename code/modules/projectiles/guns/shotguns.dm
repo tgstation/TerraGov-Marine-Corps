@@ -15,12 +15,12 @@
 	reload_sound = 'sound/weapons/guns/interact/shotgun_shell_insert.ogg'
 	hand_reload_sound = 'sound/weapons/guns/interact/shotgun_shell_insert.ogg'
 	cocked_sound = 'sound/weapons/guns/interact/shotgun_reload.ogg'
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_WIELDED_STABLE_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	reciever_flags = AMMO_RECIEVER_HANDFULS
 	type_of_casings = "shell"
 	allowed_ammo_types = list()
 	aim_slowdown = 0.35
-	wield_delay = 0.8 SECONDS //Shotguns are really easy to put up to fire, since they are designed for CQC (at least compared to a rifle)
+	wield_delay = 0.6 SECONDS //Shotguns are really easy to put up to fire, since they are designed for CQC (at least compared to a rifle)
 	gun_skill_category = SKILL_SHOTGUNS
 	item_map_variant_flags = NONE
 
@@ -47,7 +47,6 @@
 	icon_state = "mk221"
 	worn_icon_state = "mk221"
 	fire_sound = 'sound/weapons/guns/fire/shotgun_automatic.ogg'
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
 	max_chamber_items = 9
 	attachable_allowed = list(
@@ -69,6 +68,7 @@
 	recoil = 2
 	recoil_unwielded = 4
 	aim_slowdown = 0.4
+	wield_delay = 0.5 SECONDS
 
 
 //-------------------------------------------------------
@@ -113,7 +113,7 @@
 	damage_mult = 0.7  //30% less damage. Faster firerate.
 	recoil = 2
 	recoil_unwielded = 4
-	wield_delay = 1 SECONDS
+	wield_delay = 0.8 SECONDS
 	akimbo_additional_delay = 0.9
 
 /obj/item/weapon/gun/shotgun/combat/standardmarine/beginner
@@ -131,7 +131,7 @@
 	slot = ATTACHMENT_SLOT_UNDER
 	attach_delay = 3 SECONDS
 	detach_delay = 3 SECONDS
-	gun_features_flags = GUN_IS_ATTACHMENT|GUN_AMMO_COUNTER|GUN_ATTACHMENT_FIRE_ONLY|GUN_WIELDED_STABLE_FIRING_ONLY|GUN_CAN_POINTBLANK|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
+	gun_features_flags = parent::gun_features_flags|GUN_IS_ATTACHMENT|GUN_ATTACHMENT_FIRE_ONLY
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
 	damage_mult = 0.6 // 40% less damage, but MUCH higher falloff.
 	scatter = 3
@@ -164,7 +164,6 @@
 		/obj/item/attachable/flashlight/under,
 	)
 
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	reciever_flags = AMMO_RECIEVER_TOGGLES_OPEN|AMMO_RECIEVER_TOGGLES_OPEN_EJECTS|AMMO_RECIEVER_HANDFULS
 	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 21,"rail_x" = 15, "rail_y" = 22, "under_x" = 21, "under_y" = 16, "stock_x" = 21, "stock_y" = 16)
 
@@ -176,6 +175,7 @@
 	recoil_unwielded = 4
 	aim_slowdown = 0.6
 	damage_mult = 0.7
+	wield_delay = 0.5 SECONDS
 
 /obj/item/weapon/gun/shotgun/double/sawn
 	name = "sawn-off shotgun"
@@ -194,6 +194,7 @@
 	scatter_unwielded = 10
 	recoil = 3
 	recoil_unwielded = 5
+	wield_delay = 0.4 SECONDS
 
 //-------------------------------------------------------
 //MARINE DOUBLE SHOTTY
@@ -223,7 +224,6 @@
 		/obj/item/attachable/scope/mini,
 	)
 
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 17,"rail_x" = 15, "rail_y" = 19, "under_x" = 21, "under_y" = 13, "stock_x" = 13, "stock_y" = 16)
 
 	fire_delay = 0.65 SECONDS
@@ -266,7 +266,6 @@
 		/obj/item/attachable/magnetic_harness,
 	)
 
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	reciever_flags = AMMO_RECIEVER_HANDFULS|AMMO_RECIEVER_REQUIRES_UNIQUE_ACTION|AMMO_RECIEVER_UNIQUE_ACTION_LOCKS
 	cocked_message = "You rack the pump."
 	cock_locked_message = "The pump is locked! Fire it first!"
@@ -436,7 +435,7 @@
 	recoil = 0 // It has a stock. It's on the sprite.
 	recoil_unwielded = 0
 	aim_slowdown = 0.65
-	wield_delay = 0.95 SECONDS
+	wield_delay = 0.75 SECONDS
 	cock_delay = 1.4 SECONDS
 	damage_falloff_mult = 0.5 // Rifled barrel, also has more slug variety
 
@@ -870,7 +869,7 @@
 
 	fire_delay = 1.75 SECONDS
 	damage_mult = 0.9
-	wield_delay = 0.95 SECONDS
+	wield_delay = 0.7 SECONDS
 	burst_amount = 2
 	burst_delay = 0.01 SECONDS //basically instantaneous two shots
 	extra_delay = 0.5 SECONDS
@@ -900,7 +899,6 @@
 	dry_fire_sound = 'sound/weapons/guns/fire/v51_empty.ogg'
 	reload_sound = 'sound/weapons/guns/interact/v51_load.ogg'
 	hand_reload_sound = 'sound/weapons/guns/interact/v51_load.ogg'
-	gun_features_flags = GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_WIELDED_FIRING_ONLY|GUN_SMOKE_PARTICLES
 	default_ammo_type = /datum/ammo/bullet/shotgun/buckshot
 	max_chamber_items = 9
 	attachable_allowed = list(
@@ -925,7 +923,7 @@
 	recoil = 1
 	recoil_unwielded = 4
 	aim_slowdown = 0.35
-	wield_delay = 0.85 SECONDS
+	wield_delay = 0.65 SECONDS
 
 /obj/item/weapon/gun/shotgun/som/pointman
 	starting_attachment_types = list(/obj/item/attachable/bayonet/som, /obj/item/attachable/motiondetector)
