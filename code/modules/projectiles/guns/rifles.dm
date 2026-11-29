@@ -990,7 +990,7 @@
 	max_shells = 200 //codex
 	force = 35
 	aim_slowdown = 1.2
-	wield_delay = 1.7 SECONDS
+	wield_delay = 1.5 SECONDS
 	fire_sound = 'sound/weapons/guns/fire/tgmc/kinetic/gun_mg60.ogg'
 	fire_rattle = 'sound/weapons/guns/fire/tgmc/kinetic/gun_mg60_low.ogg'
 	dry_fire_sound = 'sound/weapons/guns/fire/m41a_empty.ogg'
