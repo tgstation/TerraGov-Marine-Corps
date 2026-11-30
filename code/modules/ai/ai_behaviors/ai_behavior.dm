@@ -68,6 +68,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 	var/atom/detour_target
 	///Where detour_target was when detour_path was made
 	var/turf/detour_goal_turf
+	///We looked for a detour path to atom_to_walk_to and couldn't find any
+	var/detour_failed = FALSE
 	///Are we waiting for a detour path
 	var/registered_for_detour_pathfinding = FALSE
 	///Cooldown between asking for detour paths
@@ -288,6 +290,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(obstacle_reaction == AI_OBSTACLE_RESOLVED)
 			return COMSIG_OBSTACLE_DEALT_WITH //we've dealt with it on the obstacle side
 		if(obstacle_reaction == AI_OBSTACLE_ATTACK)
+			if(!should_attack_obstacle(object, direction))
+				return
 			INVOKE_ASYNC(src, PROC_REF(melee_interact), null, object)
 			return COMSIG_OBSTACLE_DEALT_WITH //we gotta hit it
 
@@ -313,6 +317,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(obstacle_reaction == AI_OBSTACLE_RESOLVED)
 			return COMSIG_OBSTACLE_DEALT_WITH
 		if(obstacle_reaction == AI_OBSTACLE_ATTACK)
+			if(!should_attack_obstacle(obstacle, direction))
+				return
 			INVOKE_ASYNC(src, PROC_REF(melee_interact), null, obstacle)
 			return COMSIG_OBSTACLE_DEALT_WITH
 
@@ -322,9 +328,21 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		return COMSIG_OBSTACLE_DEALT_WITH
 
 	//We do this last because there could be other stuff blocking us from even reaching the turf
-	if(istype(obstacle_turf, /turf/closed/wall/resin) && !isxeno(mob_parent))
+	if(istype(obstacle_turf, /turf/closed/wall/resin) && !isxeno(mob_parent) && should_attack_obstacle(obstacle_turf, direction))
 		INVOKE_ASYNC(src, PROC_REF(melee_interact), null, obstacle_turf)
 		return COMSIG_OBSTACLE_DEALT_WITH
+
+/// Would breaking this obstacle actually get us to the destination?
+/datum/ai_behavior/proc/should_attack_obstacle(atom/obstacle, direction)
+	if(current_action != MOVING_TO_ATOM && current_action != ESCORTING_ATOM)
+		return TRUE
+	if(obstacle == atom_to_walk_to || obstacle == combat_target)
+		return TRUE
+	var/turf/next_step = get_detour_step()
+	if(next_step)
+		return get_dir(mob_parent, next_step) == direction
+	request_detour()
+	return detour_failed
 
 ///Sig handler for physical interactions, like attacks
 /datum/ai_behavior/proc/melee_interact(datum/source, atom/interactee, melee_tool)
@@ -395,7 +413,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 	if(!start_turf || !goal_turf)
 		return
 	var/list/turf/path = get_path(start_turf, goal_turf, TILE_PATHING, mob_parent)
-	if(!length(path))
+	detour_failed = !length(path)
+	if(detour_failed)
 		return
 	detour_path = path
 	detour_target = atom_to_walk_to
@@ -708,6 +727,7 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 	if(atom_to_walk_to)
 		do_unset_target(atom_to_walk_to, FALSE)
 	clear_detour()
+	detour_failed = FALSE
 	atom_to_walk_to = new_target
 	RegisterSignals(atom_to_walk_to, list(COMSIG_QDELETING, COMSIG_MOB_DEATH, COMSIG_OBJ_DECONSTRUCT, COMSIG_MOVABLE_Z_CHANGED, COMSIG_FACE_HUGGER_DEATH), PROC_REF(unset_target), TRUE)
 	if(!next_move_timer)
