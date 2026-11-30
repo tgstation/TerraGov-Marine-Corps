@@ -383,47 +383,85 @@
 	return leap_range
 
 //Obstacle handling
+///Works out how the AI can get past this dense obj without doing anything about it (like smashing it)
+/obj/proc/get_ai_obstacle_reaction(mob/living/user, pathing = FALSE)
+	if(allow_pass_flags & user.pass_flags)
+		return AI_OBSTACLE_IGNORED
+	//todo:walkover stuff?
+	if(user.can_jump() && is_jumpable(user))
+		return AI_OBSTACLE_JUMP
+	if(pathing ? GetComponent(/datum/component/climbable) : check_climb(user))
+		return AI_OBSTACLE_CLIMB
+	if(faction == user.faction) //don't break our shit
+		return AI_OBSTACLE_FRIENDLY
+	if(resistance_flags & INDESTRUCTIBLE)
+		return null
+	if(isxeno(user))
+		return (resistance_flags & XENO_DAMAGEABLE) ? AI_OBSTACLE_ATTACK : null
+	if(obj_flags & CAN_BE_HIT)
+		return AI_OBSTACLE_ATTACK
+	return null
+
+///Opens this obstacle for the AI, for objs that can return AI_OBSTACLE_OPEN
+/obj/proc/ai_open(mob/living/user)
+	return
+
 ///Handles the obstacle or tells AI behavior how to interact with it
 /obj/proc/ai_handle_obstacle(mob/living/user, move_dir) //do we need to/can we just check can_pass???
 	if((loc == user.loc) && !(atom_flags & ON_BORDER)) //dense things under us don't block
 		return AI_OBSTACLE_IGNORED
 	if((atom_flags & ON_BORDER) && (move_dir != (loc == user.loc ? dir : REVERSE_DIR(dir)))) //we only care about border objects actually blocking us
 		return AI_OBSTACLE_IGNORED
-	//todo:walkover stuff?
-	if(user.can_jump() && is_jumpable(user))
-		return AI_OBSTACLE_JUMP
-	if(try_climb(user))
-		return AI_OBSTACLE_RESOLVED
-	if(faction == user.faction) //don't break our shit
-		return AI_OBSTACLE_FRIENDLY
+	. = get_ai_obstacle_reaction(user)
+	switch(.)
+		if(AI_OBSTACLE_CLIMB)
+			return try_climb(user) ? AI_OBSTACLE_RESOLVED : null
+		if(AI_OBSTACLE_OPEN)
+			ai_open(user)
+			return AI_OBSTACLE_RESOLVED
 
-	if(resistance_flags & INDESTRUCTIBLE)
-		return
-	if(isxeno(user))
-		if(!(resistance_flags & XENO_DAMAGEABLE))
-			return
-		return AI_OBSTACLE_ATTACK
-	if(obj_flags & CAN_BE_HIT)
-		return AI_OBSTACLE_ATTACK
+///Returns the extra pathfinding cost for user to get past this dense obj, or null if they can't
+/obj/proc/ai_path_cost(mob/living/user)
+	switch(get_ai_obstacle_reaction(user, TRUE))
+		if(AI_OBSTACLE_IGNORED)
+			return 0
+		if(AI_OBSTACLE_JUMP)
+			return AI_PATH_COST_JUMP
+		if(AI_OBSTACLE_OPEN)
+			return AI_PATH_COST_OPEN
+		if(AI_OBSTACLE_CLIMB)
+			return AI_PATH_COST_CLIMB
+		if(AI_OBSTACLE_ATTACK)
+			return AI_PATH_COST_ATTACK
+	return null
 
-/obj/structure/barricade/folding/ai_handle_obstacle(mob/living/user, move_dir)
-	if(!can_interact(user) || !user.dextrous)
-		return ..()
+/obj/structure/barricade/folding/get_ai_obstacle_reaction(mob/living/user, pathing = FALSE)
+	if(user.dextrous && can_interact(user))
+		return AI_OBSTACLE_OPEN
+	return ..()
+
+/obj/structure/barricade/folding/ai_open(mob/living/user)
 	toggle_open(null, user)
-	return AI_OBSTACLE_RESOLVED
+
+/obj/machinery/door/get_ai_obstacle_reaction(mob/living/user, pathing = FALSE)
+	if(welded || locked)
+		return ..()
+	if(isxeno(user))
+		return AI_OBSTACLE_OPEN
+	if(hasPower() && ishuman(user) && requiresID() && !(allowed(user) || emergency || unrestricted_side(user)))
+		return ..()
+	return AI_OBSTACLE_OPEN
+
+/obj/machinery/door/ai_open(mob/living/user)
+	if(isxeno(user))
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attack_alien), user)
+		return
+	open(TRUE)
 
 /obj/machinery/door/ai_handle_obstacle(mob/living/user, move_dir)
 	if(operating) //Airlock already doing something, probably opening
 		return null
-	if(welded || locked)
-		return ..()
-	if(isxeno(user))
-		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attack_alien), user)
-		return AI_OBSTACLE_RESOLVED
-	if(hasPower() && ishuman(user) && requiresID() && !(allowed(user) || emergency || unrestricted_side(user)))
-		return ..()
-	open(TRUE)
-	return AI_OBSTACLE_RESOLVED
+	return ..()
 
 ///Whether an NPC mob should stay buckled to this atom or not
 /atom/movable/proc/ai_should_stay_buckled(mob/living/carbon/npc)
