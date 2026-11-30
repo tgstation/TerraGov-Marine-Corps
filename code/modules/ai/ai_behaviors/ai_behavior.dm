@@ -271,7 +271,7 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(!mob_blocker.density)
 			continue
 		//todo: passflag stuff etc
-		return
+		return COMSIG_OBSTACLE_IS_MOB
 
 	var/should_jump = FALSE
 	for(var/obj/object in obstacle_turf)
@@ -647,8 +647,10 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 			request_detour()
 			return
 	if(!mob_parent.Move(new_loc, move_dir))
-		if(!(SEND_SIGNAL(mob_parent, COMSIG_OBSTRUCTED_MOVE, move_dir) & COMSIG_OBSTACLE_DEALT_WITH))
-			request_detour()
+		var/obstacle_result = SEND_SIGNAL(mob_parent, COMSIG_OBSTRUCTED_MOVE, move_dir)
+		if(!(obstacle_result & COMSIG_OBSTACLE_DEALT_WITH))
+			if(!(obstacle_result & COMSIG_OBSTACLE_IS_MOB))
+				request_detour()
 			if(try_sidestep)
 				ai_complete_move(pick(LeftAndRightOfDir(move_dir, always_diag = TRUE)), FALSE)
 		return
