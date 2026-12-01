@@ -1,0 +1,4 @@
+author: "jonash07"
+delete-after: True
+changes:
+  - bugfix: "Fixed early synths not having access to the robotic talk radio channel"
