@@ -1,0 +1,6 @@
+2026-12-01:
+  Arturlang:
+  - rscadd: when looking at a minimap the scroll look up/down functions will change
+      the z-level viewed on the minimap instead
+  jonash07:
+  - bugfix: Fixed early synths not having access to the robotic talk radio channel

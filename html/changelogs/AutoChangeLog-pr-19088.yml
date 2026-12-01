@@ -1,4 +1,0 @@
-author: "Arturlang"
-delete-after: True
-changes:
-  - rscadd: "when looking at a minimap the scroll look up/down functions will change the z-level viewed on the minimap instead"
