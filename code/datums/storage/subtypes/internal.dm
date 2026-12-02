@@ -318,6 +318,7 @@
 		/obj/item/lightreplacer,
 		/obj/item/minerupgrade,
 		/obj/item/deploy_capsule/barricade,
+		/obj/item/tool/deconstructor,
 	))
 
 /datum/storage/internal/medical

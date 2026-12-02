@@ -29,6 +29,7 @@
 		/obj/item/tool/taperoll/engineering,
 		/obj/item/tool/extinguisher/mini,
 		/obj/item/tool/shovel/etool,
+		/obj/item/tool/deconstructor,
 	))
 
 /datum/storage/belt/medical_small
