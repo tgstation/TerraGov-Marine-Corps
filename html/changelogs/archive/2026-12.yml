@@ -4,3 +4,6 @@
       the z-level viewed on the minimap instead
   jonash07:
   - bugfix: Fixed early synths not having access to the robotic talk radio channel
+2026-12-02:
+  exdal:
+  - bugfix: make vendors on legacy of spring more accessible to crates

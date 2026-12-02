@@ -1,4 +1,0 @@
-author: "exdal"
-delete-after: True
-changes:
-  - bugfix: "make vendors on legacy of spring more accessible to crates"
