@@ -7,3 +7,6 @@
 2026-12-02:
   exdal:
   - bugfix: make vendors on legacy of spring more accessible to crates
+2026-12-03:
+  Atropos:
+  - rscadd: Added back VSD armor's to marine vendors, More customization! (fat edition)
