@@ -87,9 +87,7 @@
 	Has a draw delay and has poor accuracy against human targets."
 	ui_icon = "rpg"
 	unlock_cost = 300
-	purchase_cost = 100
 	loadout_item_flags = LOADOUT_ITEM_ROUNDSTART_UNLOCKABLE
-	quantity = 2
 	item_typepath = /obj/item/storage/holster/backholster/rpg/som/heat
 	jobs_supported = list(SOM_SQUAD_VETERAN)
 
