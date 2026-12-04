@@ -30,6 +30,8 @@
 #define SURGERY_PROCEDURE_EXTERNAL_BLOOD 16
 
 #define UNNEEDED_DELAY 10 SECONDS // How long to waste if someone queues an unneeded surgery.
+/// How long automatic mode spends booting up before it begins its first procedures.
+#define AUTODOC_BOOT_TIME 30 SECONDS
 
 //Autodoc
 /obj/machinery/autodoc
@@ -402,8 +404,8 @@
 	update_icon()
 	autodoc_scan(occupant)
 	if(automatic_mode)
-		say("Automatic mode engaged, initialising procedures.")
-		autostart_timer_id = addtimer(CALLBACK(src, PROC_REF(auto_start)), 5 SECONDS, TIMER_UNIQUE|TIMER_STOPPABLE)
+		say("Automatic mode engaged, initiating boot sequence. Procedures will begin in [DisplayTimeText(AUTODOC_BOOT_TIME)].")
+		autostart_timer_id = addtimer(CALLBACK(src, PROC_REF(auto_start)), AUTODOC_BOOT_TIME, TIMER_UNIQUE|TIMER_STOPPABLE)
 
 /// Callback to start the surgery operation for automatic mode.
 /obj/machinery/autodoc/proc/auto_start()
@@ -548,6 +550,9 @@
 /obj/machinery/autodoc/proc/begin_surgery_operation()
 	if(is_active())
 		return
+	if(autostart_timer_id) // Starting from the console skips the boot.
+		deltimer(autostart_timer_id)
+		autostart_timer_id = null
 	if(QDELETED(occupant) || occupant.stat == DEAD)
 		if(!ishuman(occupant))
 			stack_trace("Non-human occupant made its way into the autodoc: [occupant] | [occupant?.type].")
@@ -1090,7 +1095,9 @@
 
 	if(connected.automatic_mode)
 		var/list/autosurgeries = N.fields["autodoc_data"]
-		if(length(autosurgeries))
+		if(connected.autostart_timer_id)
+			dat += "[span_notice("Booting up, procedures begin in [DisplayTimeText(max(timeleft(connected.autostart_timer_id), 1 SECONDS), 1)].")]<br>"
+		else if(length(autosurgeries))
 			dat += "[span_danger("Automatic Mode Ready.")]<br>"
 		else
 
@@ -1376,9 +1383,9 @@
 			deltimer(connected.autostart_timer_id)
 			connected.autostart_timer_id = null
 			connected.say("Automatic mode disengaged, awaiting manual inputs.")
-		if(connected.automatic_mode && !connected.autostart_timer_id)
-			connected.say("Automatic mode engaged, initialising procedures.")
-			connected.autostart_timer_id = addtimer(CALLBACK(connected, TYPE_PROC_REF(/obj/machinery/autodoc, auto_start)), 5 SECONDS, TIMER_UNIQUE|TIMER_STOPPABLE)
+		if(connected.automatic_mode && connected.occupant && !connected.autostart_timer_id)
+			connected.say("Automatic mode engaged, initiating boot sequence. Procedures will begin in [DisplayTimeText(AUTODOC_BOOT_TIME)].")
+			connected.autostart_timer_id = addtimer(CALLBACK(connected, TYPE_PROC_REF(/obj/machinery/autodoc, auto_start)), AUTODOC_BOOT_TIME, TIMER_UNIQUE|TIMER_STOPPABLE)
 
 	if(href_list["surgery"])
 		if(connected.occupant)
@@ -1435,3 +1442,5 @@
 //Autodoc but faster
 /obj/machinery/autodoc/crash
 	surgery_time_multiplier = 0.5
+
+#undef AUTODOC_BOOT_TIME
