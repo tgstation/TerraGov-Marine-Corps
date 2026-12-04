@@ -8,8 +8,10 @@ SUBSYSTEM_DEF(advanced_pathfinding)
 	wait = 1 SECONDS
 	///List of ai_behaviour datum asking for a tile pathfinding
 	var/list/datum/ai_behavior/tile_pathfinding_to_do = list()
-	///List of ai_behaviour datum asking for a tile pathfinding
+	///List of ai_behaviour datum asking for a node pathfinding
 	var/list/datum/ai_behavior/node_pathfinding_to_do = list()
+	///List of ai_behaviour datum asking for a tile path around an obstacle between them and their target
+	var/list/datum/ai_behavior/detour_pathfinding_to_do = list()
 
 /datum/controller/subsystem/advanced_pathfinding/Initialize()
 	var/list/nodes = list()
@@ -52,6 +54,11 @@ SUBSYSTEM_DEF(advanced_pathfinding)
 #endif //TESTING
 
 /datum/controller/subsystem/advanced_pathfinding/fire()
+	for(var/datum/ai_behavior/ai_behavior AS in detour_pathfinding_to_do)
+		detour_pathfinding_to_do -= ai_behavior
+		ai_behavior.look_for_detour_path()
+		if (MC_TICK_CHECK)
+			return
 	for(var/datum/ai_behavior/ai_behavior AS in tile_pathfinding_to_do)
 		ai_behavior.look_for_tile_path()
 		tile_pathfinding_to_do -= ai_behavior
@@ -65,7 +72,7 @@ SUBSYSTEM_DEF(advanced_pathfinding)
 			return
 
 /datum/controller/subsystem/advanced_pathfinding/stat_entry(msg)
-	msg = "Node pathfinding : [length(node_pathfinding_to_do)] || Tile pathfinding : [length(tile_pathfinding_to_do)]"
+	msg = "Node pathfinding : [length(node_pathfinding_to_do)] || Tile pathfinding : [length(tile_pathfinding_to_do)] || Detour pathfinding : [length(detour_pathfinding_to_do)]"
 	return ..()
 
 
@@ -84,17 +91,19 @@ GLOBAL_LIST_EMPTY(goal_nodes)
 	///What atom was right before current atom in the path
 	var/atom/previous_atom
 
-/datum/path_step/New(atom/previous_atom, atom/current_atom, atom/goal_atom, old_distance_walked)
+/datum/path_step/New(atom/previous_atom, atom/current_atom, atom/goal_atom, distance_walked)
 	..()
-	distance_to_goal = get_dist_euclidean_square(current_atom, goal_atom)
-	distance_walked = old_distance_walked + get_dist_euclidean_square(current_atom, previous_atom)
+	distance_to_goal = get_dist_euclidean(current_atom, goal_atom)
+	src.distance_walked = distance_walked
 	src.current_atom = current_atom
 	src.previous_atom = previous_atom
 
 ///Returns the most optimal path to get from starting atom to goal atom
-/proc/get_path(atom/starting_atom, atom/goal_atom, pathing_type = NODE_PATHING)
-	if(starting_atom.z != goal_atom.z || starting_atom == goal_atom)
+/proc/get_path(atom/starting_atom, atom/goal_atom, pathing_type = NODE_PATHING, mob/living/traveler)
+	if(!starting_atom || !goal_atom || starting_atom.z != goal_atom.z || starting_atom == goal_atom)
 		return
+	if(pathing_type == TILE_PATHING && !traveler)
+		CRASH("get_path called with TILE_PATHING but no mob")
 	var/list/datum/path_step/paths_to_check = list()
 	var/atom/current_atom = starting_atom
 	var/list/datum/path_step/paths_checked = list()
@@ -109,20 +118,28 @@ GLOBAL_LIST_EMPTY(goal_nodes)
 				list_of_direction = current_node.adjacent_nodes
 			if(TILE_PATHING)
 				list_of_direction = GLOB.alldirs
-		var/atom_to_check
 		for(var/direction in list_of_direction)
+			var/atom/atom_to_check
+			var/extra_cost = 0
 			switch(pathing_type)
 				if(NODE_PATHING)
 					var/obj/effect/ai_node/current_node = current_atom
 					atom_to_check = current_node.adjacent_nodes[direction]
 				if(TILE_PATHING)
 					var/turf/turf_to_check = get_step(current_atom, direction)
-					if(turf_to_check.density || turf_to_check.atom_flags & AI_BLOCKED)
+					if(!turf_to_check)
+						continue
+					extra_cost = ai_tile_step_cost(current_atom, turf_to_check, traveler, goal_atom)
+					if(isnull(extra_cost))
 						continue
 					atom_to_check = turf_to_check
-			if(paths_to_check[atom_to_check] || paths_checked[atom_to_check] || !atom_to_check) //We already found a better path to get to this atom
+			if(!atom_to_check || atom_to_check == starting_atom || paths_checked[atom_to_check])
 				continue
-			paths_to_check[atom_to_check] = new/datum/path_step(current_atom, atom_to_check, goal_atom, current_path?.distance_walked)
+			var/new_distance_walked = current_path?.distance_walked + get_dist_euclidean(current_atom, atom_to_check) + extra_cost
+			var/datum/path_step/existing_path = paths_to_check[atom_to_check]
+			if(existing_path && existing_path.distance_walked <= new_distance_walked) //We already found a better path to get to this atom
+				continue
+			paths_to_check[atom_to_check] = new /datum/path_step(current_atom, atom_to_check, goal_atom, new_distance_walked)
 		paths_checked[current_atom] = current_path
 		paths_to_check -= current_atom
 		//We looked through all atoms, we didn't find a way to get to our end points
@@ -142,6 +159,57 @@ GLOBAL_LIST_EMPTY(goal_nodes)
 		#endif
 		current_atom = paths_checked[current_atom].previous_atom
 	return atoms_path
+
+///Returns the extra pathfinding cost for a traveler to step from the source to a adjacent destination turf, or null if it cannot, used for prioritizing paths. Recursive
+/proc/ai_tile_step_cost(turf/source, turf/destination, mob/living/traveler, turf/goal)
+	var/direction = get_dir(source, destination)
+	//Can we just step around it diagonally?
+	if(ISDIAGONALDIR(direction))
+		for(var/cardinal_dir in list(direction & (NORTH|SOUTH), direction & (EAST|WEST)))
+			var/turf/corner = get_step(source, cardinal_dir)
+			if(!corner)
+				continue
+			var/first_cost = ai_tile_step_cost(source, corner, traveler, goal)
+			if(isnull(first_cost) || first_cost > 0)
+				continue
+			var/second_cost = ai_tile_step_cost(corner, destination, traveler, goal)
+			if(isnull(second_cost) || second_cost > 0)
+				continue
+			return 0
+		return null
+
+	var/is_goal = (destination == goal)
+	if(!is_goal && (destination.atom_flags & AI_BLOCKED))
+		return null
+	if(!can_cross_lava_turf(destination))
+		return null
+	var/cost = 0
+	if(destination.density && !is_goal)
+		//NPCs only break through resin walls
+		if(!istype(destination, /turf/closed/wall/resin) || isxeno(traveler))
+			return null
+		cost += AI_PATH_COST_ATTACK
+	//Border objects on our turf facing the way we are going
+	for(var/obj/object in source)
+		if(!object.density || !(object.atom_flags & ON_BORDER) || object.dir != direction)
+			continue
+		var/object_cost = object.ai_path_cost(traveler)
+		if(isnull(object_cost))
+			return null
+		cost += object_cost
+	if(is_goal)
+		return cost
+	var/reverse_dir = REVERSE_DIR(direction)
+	for(var/obj/object in destination)
+		if(!object.density)
+			continue
+		if((object.atom_flags & ON_BORDER) && object.dir != reverse_dir)
+			continue
+		var/object_cost = object.ai_path_cost(traveler)
+		if(isnull(object_cost))
+			return null
+		cost += object_cost
+	return cost
 
 /obj/effect/ai_node/goal
 	name = "AI goal"

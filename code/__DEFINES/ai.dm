@@ -55,6 +55,21 @@
 
 #define MAX_NODE_RANGE 15
 #define PATHFINDER_MAX_TRIES 200
+
+//Extra tile pathfinding cost of getting past an obstacle, on top of the distance walked
+///Obstacle can be jumped over
+#define AI_PATH_COST_JUMP 1
+///Obstacle is a door or similar we can open
+#define AI_PATH_COST_OPEN 1
+///Obstacle can be climbed over
+#define AI_PATH_COST_CLIMB 3
+///Obstacle has to be broken through
+#define AI_PATH_COST_ATTACK 10
+
+///Minimum time between an NPC asking for a detour path around something blocking it from its target
+#define AI_DETOUR_COOLDOWN 2 SECONDS
+///A detour path is dropped if its target moves further than this from where the path was made to
+#define AI_DETOUR_MAX_TARGET_DRIFT 2
 ///NPC's will try this many times to path to a goal before ignoring it
 #define AI_MAX_GOAL_PATH_FAILS 10
 
@@ -94,6 +109,10 @@ GLOBAL_LIST_EMPTY(nodes_with_construction)
 #define AI_OBSTACLE_RESOLVED "ai_obstacle_resolved"
 ///Obstacle can be ignored
 #define AI_OBSTACLE_IGNORED "ai_obstacle_ignored"
+///Obstacle can be climbed over. Only used inside ai_handle_obstacle, which turns it into AI_OBSTACLE_RESOLVED
+#define AI_OBSTACLE_CLIMB "ai_obstacle_climb"
+///Obstacle can be opened. Only used inside ai_handle_obstacle, which turns it into AI_OBSTACLE_RESOLVED
+#define AI_OBSTACLE_OPEN "ai_obstacle_open"
 
 //human_ai_behavior_flags
 
