@@ -79,7 +79,7 @@
 			action.set_toggle(TRUE)
 	else
 		// Leave the queue since they logged into an ineligible mob
-		var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+		var/datum/hive_status/normal/HS = GLOB.hive_datums[SSticker.mode.hive_type]
 		HS.remove_from_larva_candidate_queue(waiter)
 
 /**
@@ -127,7 +127,7 @@
 	return FALSE
 
 /datum/action/join_larva_queue/action_activate()
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/HS = GLOB.hive_datums[SSticker.mode.hive_type]
 	if(HS.add_to_larva_candidate_queue(owner.client))
 		set_toggle(TRUE)
 		return
@@ -135,7 +135,7 @@
 
 /datum/action/join_larva_queue/give_action(mob/M)
 	. = ..()
-	
+
 	var/mutable_appearance/larva_queue_maptext = mutable_appearance(icon = null, icon_state = null, layer = ACTION_LAYER_MAPTEXT)
 	visual_references[VREF_IMAGE_ONTOP] = larva_queue_maptext
 	larva_queue_maptext.maptext = MAPTEXT_TINY_UNICODE(span_center("0"))

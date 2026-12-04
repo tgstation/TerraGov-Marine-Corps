@@ -44,7 +44,7 @@ GLOBAL_VAR(common_report) //Contains common part of roundend report
 	///What factions are used in this gamemode, typically TGMC and xenos
 	var/list/factions = list(FACTION_TERRAGOV, FACTION_ALIEN)
 	///Which hive type we use for the gamemode (normal, corrupted etc.)
-	hive_type = XENO_HIVE_NORMAL
+	var/datum/hive_type = XENO_HIVE_NORMAL
 	///Reduces the number of T3 slots xenos get by the value.
 	var/tier_three_penalty = 0
 	///Includes T3 xenos in the calculation for maximum T3 slots.

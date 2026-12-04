@@ -76,7 +76,7 @@
 		if(xeno_user.hive)
 			hive = xeno_user.hive
 	else
-		hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
+		hive = GLOB.hive_datums[SSticker.mode.hive_type]
 
 	hive.interact(user)
 
