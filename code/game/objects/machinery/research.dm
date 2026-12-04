@@ -50,7 +50,7 @@
 				/obj/item/implanter/blade,
 			),
 			RES_TIER_RARE = list(
-				/obj/item/research_product/money/rare,
+				/obj/item/loot_box/tgmclootbox
 			),
 		),
 		RES_XENO = list(
@@ -66,8 +66,7 @@
 				/obj/item/implanter/chem/blood,
 			),
 			RES_TIER_RARE = list(
-				/obj/item/research_product/money/rare,
-				/obj/item/implanter/cloak,
+				/obj/item/loot_box/tgmclootbox
 			),
 		),
 	)
