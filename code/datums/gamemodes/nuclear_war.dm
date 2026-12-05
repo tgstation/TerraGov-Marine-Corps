@@ -47,8 +47,8 @@
 
 	. = ..()
 
-	SSpoints.add_strategic_psy_points(XENO_HIVE_NORMAL, 1400)
-	SSpoints.add_tactical_psy_points(XENO_HIVE_NORMAL, 300)
+	SSpoints.add_strategic_psy_points(hive_type, 1400)
+	SSpoints.add_tactical_psy_points(hive_type, 300)
 
 	for(var/obj/effect/landmark/corpsespawner/corpse AS in GLOB.corpse_landmarks_list)
 		corpse.create_mob()
@@ -82,7 +82,7 @@
 			deltimer(siloless_hive_timer)
 			siloless_hive_timer = null
 		return
-	if(length(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL]))
+	if(length(GLOB.xeno_resin_silos_by_hive[hive_type]))
 		if(siloless_hive_timer)
 			deltimer(siloless_hive_timer)
 			siloless_hive_timer = null

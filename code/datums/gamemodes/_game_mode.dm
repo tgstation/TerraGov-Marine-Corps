@@ -43,6 +43,8 @@ GLOBAL_VAR(common_report) //Contains common part of roundend report
 	var/time_between_round = 0
 	///What factions are used in this gamemode, typically TGMC and xenos
 	var/list/factions = list(FACTION_TERRAGOV, FACTION_ALIEN)
+	///Which hive type we use for the gamemode (normal, corrupted etc.)
+	var/datum/hive_type = XENO_HIVE_NORMAL
 	///Reduces the number of T3 slots xenos get by the value.
 	var/tier_three_penalty = 0
 	///Includes T3 xenos in the calculation for maximum T3 slots.
@@ -632,7 +634,7 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 				num_humans_ship++
 
 	for(var/z in z_levels)
-		for(var/i in GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[z]"])
+		for(var/i in GLOB.hive_datums[hive_type].xenos_by_zlevel["[z]"])
 			var/mob/living/carbon/xenomorph/X = i
 			if(!istype(X)) // Small fix?
 				continue
@@ -940,7 +942,7 @@ GLOBAL_LIST_INIT(bioscan_locations, list(
 
 /datum/game_mode/proc/announce_xenomorphs()
 	var/list/parts = list()
-	var/datum/hive_status/normal/HN = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/HN = GLOB.hive_datums[hive_type]
 	if(!HN.living_xeno_ruler)
 		return
 

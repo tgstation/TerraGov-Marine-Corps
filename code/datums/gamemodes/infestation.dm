@@ -35,7 +35,7 @@
 	if(!(round_type_flags & MODE_INFESTATION))
 		return
 
-	var/datum/hive_status/normal_hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal_hive = GLOB.hive_datums[hive_type]
 	normal_hive.max_xeno_leaders = max_xeno_leaders
 
 	var/weed_type
@@ -47,11 +47,11 @@
 	for(var/i in GLOB.xeno_resin_door_turfs)
 		new /obj/structure/mineral_door/resin(i)
 	for(var/i in GLOB.xeno_tunnel_spawn_turfs)
-		var/obj/structure/xeno/tunnel/new_tunnel = new /obj/structure/xeno/tunnel(i, XENO_HIVE_NORMAL)
+		var/obj/structure/xeno/tunnel/new_tunnel = new /obj/structure/xeno/tunnel(i, hive_type)
 		new_tunnel.name = "[get_area_name(new_tunnel)] tunnel"
 		new_tunnel.tunnel_desc = "["[get_area_name(new_tunnel)]"] (X: [new_tunnel.x], Y: [new_tunnel.y])"
 	for(var/i in GLOB.xeno_jelly_pod_turfs)
-		new /obj/structure/xeno/resin_jelly_pod(i, XENO_HIVE_NORMAL)
+		new /obj/structure/xeno/resin_jelly_pod(i, hive_type)
 
 	// Apply Evolution Xeno Population Locks:
 	for(var/datum/xeno_caste/caste AS in evo_requirements)
@@ -98,14 +98,14 @@
 		counts[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO = 0)
 		locations[trait] = list(FACTION_TERRAGOV = 0, FACTION_XENO = 0)
 		for(var/i in SSmapping.levels_by_trait(trait))
-			var/list/parsed_xenos = GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]?.Copy()
+			var/list/parsed_xenos = GLOB.hive_datums[hive_type].xenos_by_zlevel["[i]"]?.Copy()
 			for(var/mob/living/carbon/xenomorph/xeno in parsed_xenos)
 				if(xeno.xeno_caste.caste_flags & CASTE_NOT_IN_BIOSCAN)
 					parsed_xenos -= xeno
 			counts[trait][FACTION_XENO] += length(parsed_xenos)
 			counts[trait][FACTION_TERRAGOV] += length(GLOB.humans_by_zlevel["[i]"])
-			if(length(GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]))
-				locations[trait][FACTION_XENO] = get_area(pick(GLOB.hive_datums[XENO_HIVE_NORMAL].xenos_by_zlevel["[i]"]))
+			if(length(GLOB.hive_datums[hive_type].xenos_by_zlevel["[i]"]))
+				locations[trait][FACTION_XENO] = get_area(pick(GLOB.hive_datums[hive_type].xenos_by_zlevel["[i]"]))
 			if(length(GLOB.humans_by_zlevel["[i]"]))
 				locations[trait][FACTION_TERRAGOV] = get_area(pick(GLOB.humans_by_zlevel["[i]"]))
 
@@ -128,7 +128,7 @@
 
 	var/sound/sound = sound(get_sfx(SFX_QUEEN), channel = CHANNEL_ANNOUNCEMENTS, volume = 50)
 	if(announce_xenos)
-		for(var/mob/hearer in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+		for(var/mob/hearer in GLOB.alive_xeno_list_hive[hive_type])
 			SEND_SOUND(hearer, sound)
 			to_chat(hearer, assemble_alert(
 				title = "Queen Mother Report",
@@ -356,19 +356,19 @@
 	to_chat(world, span_round_header("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
 
 /datum/game_mode/infestation/attempt_to_join_as_larva(client/waiter)
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/HS = GLOB.hive_datums[hive_type]
 	return HS.add_to_larva_candidate_queue(waiter)
 
 
 /datum/game_mode/infestation/spawn_larva(mob/xeno_candidate, mob/living/carbon/xenomorph/mother)
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/HS = GLOB.hive_datums[hive_type]
 	return HS.spawn_larva(xeno_candidate, mother)
 
 /// Displays the orphan hivemind collapse timer, if applicable
 /datum/game_mode/infestation/handle_collapse_timer(datum/dcs, mob/source, list/items)
 	if (isxeno(source))
 		var/mob/living/carbon/xenomorph/xeno = source
-		if(xeno.hivenumber != XENO_HIVE_NORMAL)
+		if(xeno.hivenumber != hive_type)
 			return // Don't show for non-normal hives
 	var/rulerless_countdown = get_hivemind_collapse_countdown()
 	if(rulerless_countdown)
@@ -409,7 +409,7 @@
 
 /datum/game_mode/infestation/proc/on_nuke_started(datum/source, obj/machinery/nuclearbomb/nuke)
 	SIGNAL_HANDLER
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/HS = GLOB.hive_datums[hive_type]
 	var/area_name = get_area_name(nuke)
 	HS.xeno_message("An overwhelming wave of dread ripples throughout the hive... A nuke has been activated[area_name ? " in [area_name]":""]!")
 	HS.set_all_xeno_trackers(nuke)
