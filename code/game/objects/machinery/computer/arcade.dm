@@ -29,6 +29,10 @@
 		/obj/item/toy/plush/witch = 1,
 		/obj/item/toy/plush/fairy = 1,
 		/obj/item/toy/plush/royalqueen = 1,
+		/obj/item/toy/plush/expie = 1,
+		/obj/item/toy/plush/expie/spinny_hat = 1,
+		/obj/item/toy/plush/expie/dune = 1,
+		/obj/item/toy/plush/expie/milky = 1,
 		)
 
 /obj/machinery/computer/arcade

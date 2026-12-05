@@ -558,6 +558,32 @@
 	. = ..()
 	AddComponent(/datum/component/squeak, 'sound/items/wee.ogg', 20)
 
+/obj/item/toy/plush/expie // Casualties: Unknown reference
+	name = "expie plushie"
+	desc = "A tag on it reads, \"cheesed to meet you...\""
+	icon_state = "expie"
+	attack_verb = list("experiments")
+
+/obj/item/toy/plush/expie/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/squeak, 'sound/misc/expie_bark.ogg', 20)
+
+/obj/item/toy/plush/expie/spinny_hat
+	name = "spinny expie plushie"
+	desc = "A normal expie plushie which has been given a bright lolipop and a spinny propeller hat."
+	icon_state = "expie_spinny_hat"
+
+/obj/item/toy/plush/expie/dune
+	name = "dune plushie"
+	desc = "A tag on it reads, \"Manufacturer is not responsible for bodily harm as a result of plushie usage.\""
+	icon_state = "dune"
+	attack_verb = list("chomps")
+
+/obj/item/toy/plush/expie/milky
+	name = "milky plushie"
+	desc = "A tag on it indicates that it is not, infact, made of milk.
+	icon_state = "milky"
+
 #define HIGH_GNOME_MOVE_RANGE 40
 #define STANDARD_GNOME_PIPE_CHANCE 50
 #define GNOME_EXCLUSION_RANGE 21 //20 is the max view of a ghost
