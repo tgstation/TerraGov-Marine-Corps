@@ -581,7 +581,7 @@
 
 /obj/item/toy/plush/expie/milky
 	name = "milky plushie"
-	desc = "A tag on it indicates that it is not, infact, made of milk.
+	desc = "A tag on it indicates that it is not, infact, made of milk."
 	icon_state = "milky"
 
 #define HIGH_GNOME_MOVE_RANGE 40
