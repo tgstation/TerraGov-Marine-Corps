@@ -322,6 +322,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		adjusted_mult += 0.5
 	return adjusted_mult
 
+#define DANCER_TAIL_SPIN_FILTER "dancer_tail_sweeps"
 
 // ***************************************
 // *********** Tail Trip
@@ -343,13 +344,13 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 /datum/action/ability/activable/xeno/tail_trip/use_ability(atom/target_atom)
 	. = ..()
 
-	xeno_owner.add_filter("dancer_tail_trip", 2, gauss_blur_filter(1)) //Add cool SFX
+	xeno_owner.add_filter(DANCER_TAIL_SPIN_FILTER, 2, gauss_blur_filter(1)) //Add cool SFX
 	var/obj/effect/temp_visual/tail_swing/swing = new
 	xeno_owner.vis_contents += swing
 
 	xeno_owner.spin(DEFENDER_REFLECT_TIME, 1)
 	xeno_owner.emote("tail")
-	xeno_owner.AddComponent(/datum/component/throw_parry, DEFENDER_REFLECT_TIME)
+	xeno_owner.AddComponentFrom(name, /datum/component/throw_parry)
 	playsound(xeno_owner,pick('sound/effects/alien/tail_swipe1.ogg','sound/effects/alien/tail_swipe2.ogg','sound/effects/alien/tail_swipe3.ogg'), 25, 1) //Sound effects
 	xeno_owner.visible_message(span_danger("\The [xeno_owner] sweeps its tail in a low circle!"))
 
@@ -381,10 +382,18 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 			else
 				living_target.apply_status_effect(STATUS_EFFECT_MELTING_FIRE, melting_fire_stacks)
 
-	addtimer(CALLBACK(xeno_owner, TYPE_PROC_REF(/datum, remove_filter), "dancer_tail_trip"), DEFENDER_REFLECT_TIME)
+	addtimer(CALLBACK(src, PROC_REF(finish_spin)), DEFENDER_REFLECT_TIME)
 	addtimer(CALLBACK(src, PROC_REF(remove_swing), swing), 3 SECONDS)
 	succeed_activate()
 	add_cooldown()
+
+///Finishes spin effects
+/datum/action/ability/activable/xeno/tail_trip/proc/finish_spin(datum/source)
+	SIGNAL_HANDLER
+	if(!xeno_owner)
+		return
+	xeno_owner.RemoveComponentSource(name, /datum/component/throw_parry)
+	xeno_owner.remove_filter(DANCER_TAIL_SPIN_FILTER)
 
 ///Garbage collects the swing attack vis_overlay created during use_ability
 /datum/action/ability/activable/xeno/tail_trip/proc/remove_swing(swing_visual)
@@ -399,6 +408,8 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	layer = ABOVE_ALL_MOB_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
+
+#undef DANCER_TAIL_SPIN_FILTER
 
 // ***************************************
 // *********** Tail Hook
@@ -427,7 +438,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	var/obj/effect/temp_visual/tail_hook/hook = new
 	xeno_owner.vis_contents += hook
 	xeno_owner.spin(0.8 SECONDS, 1)
-	xeno_owner.AddComponent(/datum/component/throw_parry, DEFENDER_REFLECT_TIME)
+	xeno_owner.AddComponentFrom(name, /datum/component/throw_parry)
 
 	playsound(xeno_owner,pick('sound/effects/alien/tail_swipe1.ogg','sound/effects/alien/tail_swipe2.ogg','sound/effects/alien/tail_swipe3.ogg'), 25, 1) //Sound effects
 	xeno_owner.visible_message(span_danger("\The [xeno_owner] swings the hook on its tail through the air!"))
@@ -470,8 +481,16 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 				living_target.apply_status_effect(STATUS_EFFECT_MELTING_FIRE, melting_fire_stacks)
 
 	addtimer(CALLBACK(src, PROC_REF(remove_swing), hook), 3 SECONDS) //Remove cool SFX
+	addtimer(CALLBACK(src, PROC_REF(finish_spin)), DEFENDER_REFLECT_TIME)
 	succeed_activate()
 	add_cooldown()
+
+///Finishes spin effects
+/datum/action/ability/activable/xeno/tail_hook/proc/finish_spin(datum/source)
+	SIGNAL_HANDLER
+	if(!xeno_owner)
+		return
+	xeno_owner.RemoveComponentSource(name, /datum/component/throw_parry)
 
 ///Garbage collects the swing attack vis_overlay created during use_ability
 /datum/action/ability/activable/xeno/tail_hook/proc/remove_swing(swing_visual)
@@ -598,7 +617,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		if(!silent)
 			A.balloon_alert(xeno_owner, "already abducting")
 		return FALSE
-	if(A.z != xeno_owner.z)
+	if(A.z - xeno_owner.z > 1)
 		return FALSE
 	var/distance = get_dist(xeno_owner, A)
 	if(distance > 9) //offscreen funny
@@ -607,8 +626,9 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		if(!silent)
 			A.balloon_alert(xeno_owner, "too short")
 		return FALSE
-	var/start_turf = get_step(xeno_owner, get_cardinal_dir(xeno_owner, A))
-	if(check_path(xeno_owner, start_turf, PASS_THROW) != start_turf)
+	var/turf/start_turf = get_step(xeno_owner, get_cardinal_dir(xeno_owner, A))
+	start_turf = locate(start_turf.x, start_turf.y, A.z)
+	if(check_path(locate(xeno_owner.x, xeno_owner.y, A.z), start_turf, PASS_THROW) != start_turf)
 		if(!silent)
 			A.balloon_alert(xeno_owner, "path blocked")
 		return FALSE
@@ -622,7 +642,11 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		add_cooldown(cooldown_duration * 0.5)
 		return
 	xeno_owner.face_atom(targetted_turf)
-	turf_line = get_traversal_line(get_step(xeno_turf, get_cardinal_dir(xeno_turf, targetted_turf)), check_path(xeno_turf, targetted_turf, PASS_THROW))
+
+	var/start_turf = locate(xeno_turf.x, xeno_turf.y, A.z)
+	start_turf = get_step(start_turf, get_cardinal_dir(xeno_owner, A))
+
+	turf_line = get_traversal_line(get_step(start_turf, get_cardinal_dir(xeno_owner, A)), check_path(start_turf, targetted_turf, PASS_THROW))
 	LAZYINITLIST(telegraphed_atoms)
 	for(var/i = 1 to length(turf_line))
 		var/turf/turf_from_line = turf_line[i]
@@ -656,10 +680,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 	SIGNAL_HANDLER
 	var/list/mob/living/carbon/human/human_mobs = list()
 	for(var/turf/turf_from_line AS in turf_line)
-		for(var/atom/movable/target AS in turf_from_line.contents)
-			if(!ishuman(target))
-				continue
-			var/mob/living/carbon/human/human_mob = target
+		for(var/mob/living/carbon/human/human_mob in turf_from_line.contents)
 			if(human_mob.stat == DEAD)
 				continue
 			if(human_mob.move_resist >= MOVE_FORCE_OVERPOWERING)
@@ -672,7 +693,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 		for(var/mob/living/carbon/human/human_mob in human_mobs)
 			RegisterSignal(human_mob, COMSIG_MOVABLE_POST_THROW, PROC_REF(on_post_throw))
 			ADD_TRAIT(human_mob, TRAIT_IMMOBILE, THROW_TRAIT) // Given that this throw will be slow compared to other abilities, we do not want humans to move DURING it.
-			human_mob.throw_at(turf_line[1], 6, 2, xeno_owner, TRUE)
+			human_mob.throw_at(turf_line[1], OPPRESSOR_ADBDUCT_RANGE, 2, xeno_owner, TRUE)
 			INVOKE_ASYNC(human_mob, TYPE_PROC_REF(/mob/living/carbon/human, apply_damage), xeno_owner.xeno_caste.melee_damage * xeno_owner.xeno_melee_damage_modifier, STAMINA, null, 0, FALSE, FALSE, TRUE, 0, owner)
 		xeno_owner.slowdown(0.3 * last_known_multiplier)
 		playsound(human_mobs[human_mobs.len], 'sound/voice/alien/pounce.ogg', 25, TRUE, MEDIUM_SOUND_RANGE)
@@ -709,6 +730,7 @@ GLOBAL_LIST_INIT(acid_spray_hit, typecacheof(list(/obj/structure/barricade, /obj
 /obj/effect/xeno/abduct_warning
 	icon = 'icons/Xeno/Effects.dmi'
 	icon_state = "abduct_hook"
+	anchored = TRUE
 
 /obj/effect/xeno/abduct_warning/Initialize(mapload)
 	. = ..()
