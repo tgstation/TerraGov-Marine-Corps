@@ -68,8 +68,8 @@
 
 	/// We do NOT use the shortcut here, because this is faster
 	if(SSmapping.max_plane_offset)
-		if(!SSmapping.plane_offset_blacklist["[plane]"])
-			plane = plane - (PLANE_RANGE * SSmapping.z_level_to_plane_offset[z])
+		if(!SSmapping.plane_offset_blacklist[plane])
+			plane -= PLANE_RANGE * SSmapping.z_level_to_plane_offset[z]
 
 		var/turf/T = GET_TURF_ABOVE(src)
 		if(T)
@@ -955,6 +955,10 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 /turf/proc/visibilityChanged()
 	for(var/datum/cameranet/net AS in list(GLOB.cameranet, GLOB.som_cameranet))
 		net.updateVisibility(src)
+
+/turf/proc/camera_opacity_changed()
+	for(var/datum/cameranet/net AS in list(GLOB.cameranet, GLOB.som_cameranet))
+		net.opacity_changed(src)
 
 
 /turf/AllowDrop()

@@ -185,9 +185,6 @@
 #define COMSIG_ELEMENT_JUMP_STARTED "element_jump_started"
 #define COMSIG_ELEMENT_JUMP_ENDED "element_jump_ended"
 
-///From /datum/component/throw_parry/parry_check() when a parry is successful
-#define COMSIG_ELEMENT_PARRY_TRIGGERED "element_parry_triggered"
-
 // /datum/limb signals
 #define COMSIG_LIMB_DESTROYED "limb_destroyed"
 #define COMSIG_LIMB_UNDESTROYED "limb_undestroyed"
@@ -336,6 +333,8 @@
 #define COMSIG_ATOM_POST_UPDATE_OVERLAYS "atom_post_update_overlays"
 ///from base of [/atom/update_icon]: (signalOut, did_anything)
 #define COMSIG_ATOM_UPDATED_ICON "atom_updated_icon"
+///from [POST_OVERLAY_CHANGE], after overlays are added or cut through the overlay procs: ()
+#define COMSIG_ATOM_POST_OVERLAY_CHANGE "atom_post_overlay_change"
 
 ///called for each movable in a turf contents on /turf/zImpact(): (atom/movable/A, levels)
 #define COMSIG_ATOM_INTERCEPT_Z_FALL "movable_intercept_z_impact"
@@ -516,6 +515,10 @@
 #define COMSIG_ITEM_UNZOOM "item_unzoom"
 #define COMSIG_ITEM_ZOOM "item_zoom"                            //from base of /obj/item/zoom(), used for telling when a scope zooms and for checking if another zoom is already on mob.
 	#define COMSIG_ITEM_ALREADY_ZOOMED (1<<0)                         //bitshift that tells to a item when zoom checking that there already soemthing zooming user.
+
+#define COMSIG_ITEM_ZOOMED "item_zoomed"
+#define COMSIG_ITEM_UNZOOMED "item_unzoomed"
+
 #define COMSIG_ITEM_UNIQUE_ACTION "item_unique_action" //from base of /obj/item/unique_action(): (atom/target, mob/user)
 
 #define COMSIG_ITEM_IS_ATTACHING "item_is_attaching" //from base of /datum/component/attachment_handler/handle_attachment : (/obj/item, /mob)
@@ -722,6 +725,8 @@
 //mob/living signals
 #define COMSIG_LIVING_JOB_SET "living_job_set"	//from mob/living/proc/apply_assigned_role_to_spawn()
 #define COMSIG_LIVING_DO_RESIST "living_do_resist"		//from the base of /mob/living/do_resist()
+#define COMSIG_LIVING_SCROLL_LOOK "living_scroll_look"		//from /mob/living/MouseWheelOn() when scrolling to look up or down: (direction)
+	#define COMPONENT_SCROLL_LOOK_HANDLED (1<<0)
 #define COMSIG_LIVING_DO_MOVE_RESIST "living_do_move_resist"			//from the base of /client/Move()
 	#define COMSIG_LIVING_RESIST_SUCCESSFUL (1<<0)
 #define COMSIG_LIVING_SET_CANMOVE "living_set_canmove"			//from base of /mob/living/set_canmove(): (canmove)
@@ -761,9 +766,10 @@
 #define COMSIG_LIVING_STATUS_MUTE "living_mute"					//from base of mob/living/Mute()
 	#define COMPONENT_NO_MUTE (1<<0)
 
-#define COMSIG_LIVING_ADD_VENTCRAWL "living_add_ventcrawl"
-#define COMSIG_LIVING_WEEDS_AT_LOC_CREATED "living_weeds_at_loc_created"	///from obj/alien/weeds/Initialize()
-#define COMSIG_LIVING_WEEDS_ADJACENT_REMOVED "living_weeds_adjacent_removed"	///from obj/alien/weeds/Destroy()
+/// Sent from [obj/alien/weeds/Initialize()] to the mob: [/obj/alien/weeds/created_weeds]
+#define COMSIG_LIVING_WEEDS_AT_LOC_CREATED "living_weeds_at_loc_created"
+/// Sent from [obj/alien/weeds/Destroy()] to the mob: []
+#define COMSIG_LIVING_WEEDS_ADJACENT_REMOVED "living_weeds_adjacent_removed"
 
 #define COMSIG_LIVING_UPDATE_PLANE_BLUR "living_update_plane_blur"
 	#define COMPONENT_CANCEL_BLUR (1<<0)
@@ -801,6 +807,10 @@
 #define COMSIG_HUMAN_APPLY_OVERLAY "human_overlay_applied"
 ///from [/mob/living/carbon/human/proc/remove_overlay]: (cache_index, list/overlays_to_remove)
 #define COMSIG_HUMAN_REMOVE_OVERLAY "human_overlay_removed"
+///Called from apply_overlay(cache_index, overlay)
+#define COMSIG_CARBON_APPLY_OVERLAY "carbon_apply_overlay"
+///Called from remove_overlay(cache_index, overlay)
+#define COMSIG_CARBON_REMOVE_OVERLAY "carbon_remove_overlay"
 
 #define COMSIG_HUMAN_SET_UNDEFIBBABLE "human_set_undefibbable"
 
@@ -1048,3 +1058,8 @@
 #define COMSIG_GROUNDMAP_VOTE_RESULT "groundmap_vote_result"
 ///vote cancelled
 #define COMSIG_VOTE_CANCELLED "vote_cancelled"
+
+///datum is being interacted with
+#define COMSIG_DATUM_INTERACT_SET "datum_interact_set"
+///datum is being uninteracted with
+#define COMSIG_DATUM_INTERACT_UNSET "datum_interact_unset"

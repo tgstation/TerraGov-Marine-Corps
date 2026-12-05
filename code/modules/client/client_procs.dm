@@ -146,7 +146,7 @@
 	GLOB.directory[ckey] = src
 
 	if(byond_version >= 516)
-		winset(src, null, list("browser-options" = "find,refresh,byondstorage"))
+		winset(src, null, list("browser-options" = "find,refresh"))
 
 	//On creation of a client, add an entry into the GLOB list of the client with their stats
 	GLOB.personal_statistics_list[ckey] = new /datum/personal_statistics
@@ -853,7 +853,7 @@
 	create_message("note", ckey(key), "SYSTEM", "Triggered automatic CID randomizer detection.", null, null, FALSE, FALSE, null, FALSE, "High")
 
 /client/proc/rescale_view(change, min, max)
-	view_size.set_view_radius_to(clamp(change, min, max), clamp(change, min, max))
+	view_size.set_width_and_height(clamp(view_size.width + change, min, max), clamp(view_size.height + change, min, max))
 
 /client/proc/set_eye(new_eye)
 	if(new_eye == eye)

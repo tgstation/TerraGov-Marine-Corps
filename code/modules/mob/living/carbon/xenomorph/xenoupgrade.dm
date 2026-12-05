@@ -45,6 +45,8 @@
 	if(current_aura) //Updates pheromone strength
 		current_aura.range = 6 + xeno_caste.aura_strength * 2
 		current_aura.strength = xeno_caste.aura_strength
+		if(hive?.living_xeno_ruler == src)
+			hive.update_leader_pheromones()
 
 	if(upgrade == XENO_UPGRADE_PRIMO && !silent)
 		to_chat(src, span_xenoannounce(xeno_caste.primordial_message))
@@ -161,6 +163,10 @@
 	upgrade_stored = TIER_THREE_THRESHOLD
 
 /mob/living/carbon/xenomorph/ravager/bloodthirster/primordial
+	upgrade = XENO_UPGRADE_PRIMO
+	upgrade_stored = TIER_THREE_THRESHOLD
+
+/mob/living/carbon/xenomorph/ravager/corruptor/primordial
 	upgrade = XENO_UPGRADE_PRIMO
 	upgrade_stored = TIER_THREE_THRESHOLD
 

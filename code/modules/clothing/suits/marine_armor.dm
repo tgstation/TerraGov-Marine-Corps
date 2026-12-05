@@ -98,8 +98,8 @@
 	desc = "A light piece of armor used by dropship pilots to protect themselves while flying in the cockpit. Excels in protecting the wearer against high-velocity solid projectiles."
 	icon_state = "pilot_chest"
 	worn_icon_state = "pilot_chest"
-	soft_armor = list(MELEE = 40, BULLET = 50, LASER = 50, ENERGY = 25, BOMB = 30, BIO = 5, FIRE = 25, ACID = 30)
-	slowdown = 0.25
+	soft_armor = MARINE_ARMOR_FLAK
+	slowdown = SLOWDOWN_ARMOR_FLAK
 	item_map_variant_flags = NONE
 
 /obj/item/clothing/suit/storage/marine/mech_pilot
@@ -832,6 +832,7 @@
 	armor_features_flags = NONE
 
 /obj/item/clothing/suit/storage/marine/vsd/alt
+	name = "\improper Crasher MT-L/44 ballistic armor"
 	icon_state = "vsd_armor_alt"
 	worn_icon_state = "vsd_armor_alt"
 

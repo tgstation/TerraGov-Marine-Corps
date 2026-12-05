@@ -113,3 +113,183 @@
   - qol: Added detailed vehicle wreck repair instructions in the codex for both the
       heavy vehicle fulton, and applicable vehicles
   - qol: Wrecked vehicles inform you of the next repair step required in their description
+2026-11-11:
+  Lumipharon:
+  - bugfix: fixed the glide size of all vehicles, resulting in less choppy movement
+  - bugfix: fixed cooldown macros lasting 1 tick longer than intended. This effects
+      vehicle move delays, among many other things.
+2026-11-12:
+  Atropos:
+  - balance: Fall damage increased
+  Lumipharon:
+  - balance: all vehicles trigger acidwells
+  - balance: unmanned vehicles are slowed by xeno sticky weeds/resin/acid wells
+  - bugfix: crates move between multi-z levels normally
+2026-11-13:
+  Apple-107:
+  - rscadd: The Arachne CIC has been reworked to allow better teamwork when fully
+      staffed.
+  - rscadd: The Pillar Of Spring CIC has been reworked to allow better teamwork when
+      fully staffed.
+  Arturlang:
+  - bugfix: probably improve camera performance
+  - rscadd: camera fog updates might be more responsive
+  Neocloudy:
+  - balance: Synthetic crit damage is dealt only to the chest.
+  - balance: Synthetic crit damage is dealt as a percentage of max health from 2%
+      to 6%, then multiplied to account for the innate burn resistance (1.2 for standard
+      Synthetics, 1.4 for Early Synthetics).
+  - balance: Standard Synthetic crit damage reduced from 5-16 (not counting burn resistance)
+      to 2.5-7.5
+  - balance: Early Synthetic crit damage reduced from 7-19 (not counting burn resistance)
+      to 4-12
+  Runian:
+  - bugfix: Xenomorphs standing ontop on specifically resting weed nodes correctly
+      give 2x sunder recovery.
+  - balance: Mutation structures now cost 800 strategic points, up from 400.
+  - balance: Mutations now longer scale and only need one mutation structure for full
+      effect.
+  - balance: The full effect of each mutation is now what was previously 2 structures
+      worth of power.
+  - bugfix: The alert for healing infusion status effect now correctly appears.
+  - imageadd: Sprite for healing infusion alert.
+  STUPIDFUCKER12345:
+  - rscdel: Removed all non smartgun ammo refills from req menu
+  - balance: 'Reduced the cost of all factory parts from 50 to 10 points
+
+      :cl:'
+  termin-0:
+  - bugfix: Empty X fuel backpack now has a sprite
+2026-11-14:
+  Arturlang:
+  - bugfix: chat bluescreening every time you join another server
+  Lumipharon:
+  - bugfix: Telecomms works for multi-z maps
+  - qol: AI can operate doors on linked z levels, not just their own level
+  - bugfix: fixed bonus points not being applied at the end of campaign missions
+  novaepee:
+  - rscadd: update on Legacy of Spring's CIC, briefing, and medbay, and OB room
+2026-11-15:
+  Arturlang:
+  - bugfix: hopefully chat should actually use the new cache
+  Runian:
+  - bugfix: Cocoons now only give their larva point reward when they complete, instead
+      of always after their allocated time.
+2026-11-16:
+  Lumipharon:
+  - qol: open air turfs on multi-z maps are a much darker colour on the minimap than
+      ground tiles
+  mudzbe:
+  - admin: When using the hand labeller labels are stored in fingerprints
+2026-11-17:
+  Arturlang:
+  - bugfix: tadpole camera can't go to wrong z-levels anymore
+  TiviPlus:
+  - bugfix: Runners no longer can fly using pounces
+  - bugfix: Seethrough no longer turns you into a black blob on z change
+  - bugfix: Change minimap Z level indicator placement no longer layers under the
+      Xeno or Marine UIs
+  - qol: You can now use the rest of the UI while selecting a target in the minimap
+  - bugfix: Drop pods can no longer drop on open space
+  - rscadd: Drop pods can now change the Zlevel to drop on for multiz maps
+  - qol: Updates preferences job menu descriptions for jobs
+  - bugfix: Fixes mech pulse armor having no CD
+  - bugfix: Removes debug pop count message at round start
+2026-11-18:
+  Arturlang:
+  - bugfix: some issues with camera fog not updating properly
+  - bugfix: camera eyes send less static to client to fix maptick issues, only showing
+      the same z-level they're on
+  Lumipharon:
+  - rscadd: Added the Corruptor, an acid based strain of the Ravager
+  - balance: Rage reduces the CD of Ravage and Eviscerating Charge while active, scaling
+      with rage power
+  - balance: Rage has a 30 second CD down from 60 seconds, and can be used while staggered
+  - balance: Ravage now works diagonally
+  - balance: Vampirism has a more consistent, lower heal that can be triggered more
+      frequently
+  - bugfix: Fixed the warning message for Endure telling you that you had 3 less seconds
+      left than you actually have
+  - refactor: Significantly updated ventcrawling code for better performance
+2026-11-19:
+  Lumipharon:
+  - refactor: fire support bino behaviour is now via a component
+  Notamaniac:
+  - rscadd: Added TE cells to APC and Tadpole Nano Ammo Vendors. TE cell field chargers
+      everywhere may cry about powercreep.
+  TiviPlus:
+  - rscadd: Added Custom player created decals for tanks. Use OOC tab -> Favourite/View
+      Decals to access, and facepaint on tank or APC to add a decal.
+2026-11-20:
+  Arturlang:
+  - bugfix: tunnels not working cross z-level
+  - bugfix: ghost view-size scroll getting stuck
+  - bugfix: xeno seethrough no longer breaks when changing z-levels
+  - bugfix: minimap up/down buttons being hidden by other UI
+  - rscadd: looking up/down has been reworked and no longer cancels when you move
+  TiviPlus:
+  - refactor: refactored plane and plane debugger backend
+  - qol: Color codes and puts in the tooltip whether a purchase is tac or strategic
+      in the button of the blessings UI
+  - admin: improved TGUI admin perms management backend
+  - rscadd: Added sprout icon to xeno/marines with less than 10 living hours of playtime
+  - bugfix: Xenos hud has been adjusted so they no longer have sunder/fire icons layering
+      over other things in their hud overlay
+  - rscadd: Added change species button to valhalla, can be found north of spawn at
+      the prep booth walls next to the door
+  termin-0:
+  - rscadd: Added meson goggles to the engineering tab in requisitions
+2026-11-21:
+  Lumipharon:
+  - rscadd: Added a Command module layout for the MRAP - containing fire support functionality,
+      overwatch, and a comms booster
+  - imageadd: TGMC vehicles have emissive interiors where needed
+  - bugfix: Fixed APC gun overlays duplicating
+  - balance: 'Sovl War: The Condor is now completely disabled.'
+  - balance: 'Sovl War: Fire support via binos is no longer infinite, and instead
+      must have uses purchased via dropship points'
+  - rscadd: 'Sovl War: Added new fire support options for use via binos'
+2026-11-22:
+  Arturlang:
+  - rscadd: turrets can now shoot up/down z-levels
+  - bugfix: ' big maps no longer get cut off, hopefully'
+  - bugfix: tunnels and looking down breaking seethrough
+  - rscadd: hitscan weapons can now shoot up/down z-levels
+  Lumipharon:
+  - bugfix: fixed psy crush ex_act being pathed incorrectly
+  - code_imp: auxtools added to vsc recommended extensions
+2026-11-23:
+  Arturlang:
+  - bugfix: parallax is no longer rebuilt when changing z-levels
+  - bugfix: fix minimap offsetting the screen
+  Lumipharon:
+  - rscadd: firesupport consoles in all CIC
+2026-11-24:
+  TiviPlus:
+  - rscadd: You can now throw objects up zlevels, but it halfs the range you throw
+      them. You can also not throw if there is something directly above you
+2026-11-25:
+  Arturlang:
+  - bugfix: xenos above/below or on a different z-level of a stacked z-level stack
+      getting 50% less health regeneration
+  - bugfix: xeno leaders having buggy pheremones across z-levels, hopefully
+  Lumipharon:
+  - bugfix: fixed some issue with the parry component
+  - bugfix: fixed footstep overrides not working on multi-z
+  - soundadd: added some new flora hit sounds
+  - code_imp: hit sounds can be lists instead of a single choice now
+  - rscadd: MRAP light MG ammo is purchasable in req
+  Mantlecrawler:
+  - rscadd: Mothroaches! Currently admin only
+  Notamaniac:
+  - balance: The APC (vehicle, not the device) leaves a wreck that can be fultoned,
+      similar to the tank and MRAP.
+2026-11-26:
+  Lumipharon:
+  - bugfix: Fixes defiler Tentacle, oppressor Abduct, and warrior Lunge to all work
+      across z-levels
+  - bugfix: Hijack works properly on multi-z maps
+  - bugfix: Larva gen is calculated correctly for multi-z maps
+2026-11-28:
+  Lumipharon:
+  - balance: MG-27 no longer has a vgrip, and cannot be fired mid wield
