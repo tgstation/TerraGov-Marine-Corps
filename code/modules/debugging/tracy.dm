@@ -28,7 +28,6 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 /datum/tracy/proc/enable(init_reason)
 	if(disabled)
 		CRASH("Tracy tried to run even after it was disabled!")
-		return FALSE
 	if(enabled)
 		return TRUE
 	src.init_reason = init_reason
@@ -36,7 +35,7 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 		error = "[TRACY_DLL_PATH] not found"
 		SEND_TEXT(world.log, "Error initializing byond-tracy: [error]")
 		return FALSE
-
+o
 	var/init_result = call_ext(TRACY_DLL_PATH, "init")("block")
 	if(length(init_result) != 0 && init_result[1] == ".") // if first character is ., then it returned the output filename
 		SEND_TEXT(world.log, "byond-tracy initialized (logfile: [init_result])")
