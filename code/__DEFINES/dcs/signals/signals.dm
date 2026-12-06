@@ -949,6 +949,8 @@
 	#define COMSIG_MAINTAIN_POSITION (1<<0)
 #define COMSIG_OBSTRUCTED_MOVE "unable_to_step_towards_thing" //Tried to step in a direction and there was a obstruction
 	#define COMSIG_OBSTACLE_DEALT_WITH (1<<0)
+	///The obstruction is a mob, which will probably move, so it's not worth pathfinding around
+	#define COMSIG_OBSTACLE_IS_MOB (1<<1)
 
 ///from /datum/action/ability/activable/build_designator/call_interaction()
 #define COMSIG_MOB_INTERACTION_DESIGNATED "mob_interaction_designated"

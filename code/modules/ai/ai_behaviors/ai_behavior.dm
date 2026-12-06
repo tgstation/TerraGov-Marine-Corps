@@ -62,6 +62,18 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 	var/next_move_timer
 	///the time when we can next move
 	var/next_move_time = 0
+	///A tile path around whatever is blocking us from walking straight to atom_to_walk_to. Goes from the end back to the next step
+	var/list/turf/detour_path
+	///What atom detour_path was made to reach
+	var/atom/detour_target
+	///Where detour_target was when detour_path was made
+	var/turf/detour_goal_turf
+	///We looked for a detour path to atom_to_walk_to and couldn't find any
+	var/detour_failed = FALSE
+	///Are we waiting for a detour path
+	var/registered_for_detour_pathfinding = FALSE
+	///Cooldown between asking for detour paths
+	COOLDOWN_DECLARE(detour_cooldown)
 
 /datum/ai_behavior/New(loc, mob/parent_to_assign, atom/escorted_atom)
 	..()
@@ -79,6 +91,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 /datum/ai_behavior/Destroy(force, ...)
 	SSadvanced_pathfinding.tile_pathfinding_to_do -= src
 	SSadvanced_pathfinding.node_pathfinding_to_do -= src
+	SSadvanced_pathfinding.detour_pathfinding_to_do -= src
+	clear_detour()
 	deltimer(next_move_timer)
 	current_node = null
 	goal_node = null
@@ -257,7 +271,7 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(!mob_blocker.density)
 			continue
 		//todo: passflag stuff etc
-		return
+		return COMSIG_OBSTACLE_IS_MOB
 
 	var/should_jump = FALSE
 	for(var/obj/object in obstacle_turf)
@@ -276,6 +290,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(obstacle_reaction == AI_OBSTACLE_RESOLVED)
 			return COMSIG_OBSTACLE_DEALT_WITH //we've dealt with it on the obstacle side
 		if(obstacle_reaction == AI_OBSTACLE_ATTACK)
+			if(!should_attack_obstacle(object, direction))
+				return
 			INVOKE_ASYNC(src, PROC_REF(melee_interact), null, object)
 			return COMSIG_OBSTACLE_DEALT_WITH //we gotta hit it
 
@@ -301,6 +317,8 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		if(obstacle_reaction == AI_OBSTACLE_RESOLVED)
 			return COMSIG_OBSTACLE_DEALT_WITH
 		if(obstacle_reaction == AI_OBSTACLE_ATTACK)
+			if(!should_attack_obstacle(obstacle, direction))
+				return
 			INVOKE_ASYNC(src, PROC_REF(melee_interact), null, obstacle)
 			return COMSIG_OBSTACLE_DEALT_WITH
 
@@ -310,9 +328,21 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 		return COMSIG_OBSTACLE_DEALT_WITH
 
 	//We do this last because there could be other stuff blocking us from even reaching the turf
-	if(istype(obstacle_turf, /turf/closed/wall/resin) && !isxeno(mob_parent))
+	if(istype(obstacle_turf, /turf/closed/wall/resin) && !isxeno(mob_parent) && should_attack_obstacle(obstacle_turf, direction))
 		INVOKE_ASYNC(src, PROC_REF(melee_interact), null, obstacle_turf)
 		return COMSIG_OBSTACLE_DEALT_WITH
+
+/// Would breaking this obstacle actually get us to the destination?
+/datum/ai_behavior/proc/should_attack_obstacle(atom/obstacle, direction)
+	if(current_action != MOVING_TO_ATOM && current_action != ESCORTING_ATOM)
+		return TRUE
+	if(obstacle == atom_to_walk_to || obstacle == combat_target)
+		return TRUE
+	var/turf/next_step = get_detour_step()
+	if(next_step)
+		return get_dir(mob_parent, next_step) == direction
+	request_detour()
+	return detour_failed
 
 ///Sig handler for physical interactions, like attacks
 /datum/ai_behavior/proc/melee_interact(datum/source, atom/interactee, melee_tool)
@@ -350,13 +380,72 @@ Registers signals, handles the pathfinding element addition/removal alongside ma
 /datum/ai_behavior/proc/look_for_tile_path()
 	if(QDELETED(current_node))
 		return
-	turfs_in_path = get_path(get_turf(mob_parent), get_turf(current_node), TILE_PATHING)
+	turfs_in_path = get_path(get_turf(mob_parent), get_turf(current_node), TILE_PATHING, mob_parent)
 	if(!length(turfs_in_path))
 		cleanup_current_action()
 		late_initialize()
 		return
 	change_action(FOLLOWING_PATH, turfs_in_path[length(turfs_in_path)])
 	turfs_in_path.len--
+
+///Asks for a tile path around whatever is blocking us from walking straight to atom_to_walk_to
+/datum/ai_behavior/proc/request_detour()
+	if(registered_for_detour_pathfinding || !COOLDOWN_FINISHED(src, detour_cooldown))
+		return
+	if(current_action != MOVING_TO_ATOM && current_action != ESCORTING_ATOM)
+		return
+	if(!atom_to_walk_to || atom_to_walk_to.z != mob_parent.z)
+		return
+	COOLDOWN_START(src, detour_cooldown, AI_DETOUR_COOLDOWN)
+	registered_for_detour_pathfinding = TRUE
+	SSadvanced_pathfinding.detour_pathfinding_to_do += src
+
+///Look for the a* tile path to get to atom_to_walk_to, so we can get around an obstacle
+/datum/ai_behavior/proc/look_for_detour_path()
+	registered_for_detour_pathfinding = FALSE
+	clear_detour()
+	if(QDELETED(mob_parent) || QDELETED(atom_to_walk_to))
+		return
+	if(current_action != MOVING_TO_ATOM && current_action != ESCORTING_ATOM)
+		return
+	var/turf/start_turf = get_turf(mob_parent)
+	var/turf/goal_turf = get_turf(atom_to_walk_to)
+	if(!start_turf || !goal_turf)
+		return
+	var/list/turf/path = get_path(start_turf, goal_turf, TILE_PATHING, mob_parent)
+	detour_failed = !length(path)
+	if(detour_failed)
+		return
+	detour_path = path
+	detour_target = atom_to_walk_to
+	detour_goal_turf = goal_turf
+
+///Drops our detour path
+/datum/ai_behavior/proc/clear_detour()
+	detour_path = null
+	detour_target = null
+	detour_goal_turf = null
+
+///Returns the next turf of our detour path, or null if we don't have a valid one
+/datum/ai_behavior/proc/get_detour_step()
+	if(!length(detour_path))
+		return
+	if(detour_target != atom_to_walk_to || get_dist(atom_to_walk_to, detour_goal_turf) > AI_DETOUR_MAX_TARGET_DRIFT)
+		clear_detour()
+		return
+	var/turf/our_turf = get_turf(mob_parent)
+	//Drop the steps we have already walked
+	var/our_index = detour_path.Find(our_turf)
+	if(our_index)
+		detour_path.Cut(our_index)
+	if(!length(detour_path))
+		clear_detour()
+		return
+	var/turf/next_step = detour_path[length(detour_path)]
+	if(get_dist(our_turf, next_step) > 1) //We got knocked off the path
+		clear_detour()
+		return
+	return next_step
 
 ///Look for the a* node path to get to goal_node
 /datum/ai_behavior/proc/look_for_node_path()
@@ -521,6 +610,12 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 		min_range = lower_engage_dist
 	//An actual accurate angle, unlike get_dir
 	var/dir_to_target = angle2dir(Get_Angle(get_turf(mob_parent), get_turf(atom_to_walk_to)))
+	//The way we go to get closer, which is around an obstacle if we have a detour
+	var/dir_to_approach = dir_to_target
+	if(current_action == MOVING_TO_ATOM || current_action == ESCORTING_ATOM)
+		var/turf/detour_step = get_detour_step()
+		if(detour_step)
+			dir_to_approach = get_dir(mob_parent, detour_step)
 	var/list/dir_options = list()
 
 	var/in_optimal = (dist_to_target >= min_range) && (dist_to_target <= max_range)
@@ -536,7 +631,7 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 		if(prob(sidestep_prob)) //shuffle about
 			dir_options += LeftAndRightOfDir(dir_to_target, TRUE)
 	if(dist_to_target > min_range) //above min range, its valid to come closer
-		dir_options += dir_to_target
+		dir_options += dir_to_approach
 	if(dist_to_target < max_range) //less than max range, its valid to walk away
 		dir_options += REVERSE_DIR(dir_to_target)
 
@@ -549,10 +644,15 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 		move_dir = pick(LeftAndRightOfDir(move_dir, always_diag = TRUE))
 		new_loc = get_step(mob_parent, move_dir)
 		if(new_loc?.atom_flags & AI_BLOCKED || !can_cross_lava_turf(new_loc))
+			request_detour()
 			return
 	if(!mob_parent.Move(new_loc, move_dir))
-		if(!(SEND_SIGNAL(mob_parent, COMSIG_OBSTRUCTED_MOVE, move_dir) & COMSIG_OBSTACLE_DEALT_WITH) && try_sidestep)
-			ai_complete_move(pick(LeftAndRightOfDir(move_dir, always_diag = TRUE)), FALSE)
+		var/obstacle_result = SEND_SIGNAL(mob_parent, COMSIG_OBSTRUCTED_MOVE, move_dir)
+		if(!(obstacle_result & COMSIG_OBSTACLE_DEALT_WITH))
+			if(!(obstacle_result & COMSIG_OBSTACLE_IS_MOB))
+				request_detour()
+			if(try_sidestep)
+				ai_complete_move(pick(LeftAndRightOfDir(move_dir, always_diag = TRUE)), FALSE)
 		return
 	if(ISDIAGONALDIR(move_dir))
 		mob_parent.next_move_slowdown += (DIAG_MOVEMENT_ADDED_DELAY_MULTIPLIER - 1) * mob_parent.cached_multiplicative_slowdown
@@ -628,6 +728,8 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 		return
 	if(atom_to_walk_to)
 		do_unset_target(atom_to_walk_to, FALSE)
+	clear_detour()
+	detour_failed = FALSE
 	atom_to_walk_to = new_target
 	RegisterSignals(atom_to_walk_to, list(COMSIG_QDELETING, COMSIG_MOB_DEATH, COMSIG_OBJ_DECONSTRUCT, COMSIG_MOVABLE_Z_CHANGED, COMSIG_FACE_HUGGER_DEATH), PROC_REF(unset_target), TRUE)
 	if(!next_move_timer)
@@ -683,6 +785,7 @@ These are parameter based so the ai behavior can choose to (un)register the sign
 		interact_target = null
 	if(atom_to_walk_to == old_target)
 		atom_to_walk_to = null
+		clear_detour()
 		if(current_action == MOVING_TO_ATOM && need_new_state)
 			look_for_new_state()
 
