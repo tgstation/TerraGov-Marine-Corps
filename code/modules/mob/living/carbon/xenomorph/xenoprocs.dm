@@ -76,11 +76,17 @@
 		if(xeno_user.hive)
 			hive = xeno_user.hive
 	else
-		hive = GLOB.hive_datums[SSticker.mode.hive_type]
+		hive = get_default_hive_type()
 
 	hive.interact(user)
 
 	return
+
+/// return hive type from current gamemode if null default hive
+/proc/get_default_hive_type() as /datum/hive_status
+	var/default_hive_type = GLOB.hive_datums[SSticker?.mode?.hive_type || XENO_HIVE_NORMAL]
+	return default_hive_type
+
 
 /mob/living/carbon/xenomorph/Topic(href, href_list)
 	. = ..()
@@ -616,3 +622,4 @@
 
 /mob/living/carbon/xenomorph/on_eord(turf/destination)
 	revive(TRUE)
+

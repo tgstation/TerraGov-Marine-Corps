@@ -26,8 +26,8 @@
 	return /mob/living/carbon/xenomorph/larva
 
 /datum/job/xenomorph/return_spawn_turf()
-	if(length(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL]))
-		return pick(GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL])
+	if(length(GLOB.xeno_resin_silos_by_hive[get_default_hive_type()]))
+		return pick(GLOB.xeno_resin_silos_by_hive[get_default_hive_type()])
 	return pick(GLOB.spawns_by_job[/datum/job/xenomorph])
 
 /datum/job/xenomorph/get_spawn_message_information(mob/M)
@@ -48,8 +48,7 @@ Talk in Hivemind using <strong>;</strong>, <strong>.a</strong>, or <strong>,a</s
 	. = ..()
 	if(!.)
 		return
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
-	HS.give_larva_to_next_in_queue()
+	get_default_hive_type().give_larva_to_next_in_queue()
 
 /datum/job/xenomorph/after_spawn(mob/living/carbon/xenomorph/xeno, mob/M, latejoin)
 	. = ..()

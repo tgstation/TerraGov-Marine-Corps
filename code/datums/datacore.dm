@@ -132,7 +132,7 @@ GLOBAL_DATUM_INIT(datacore, /datum/datacore, new)
 	<tr class='head'><th>Caste</th><th>Name</th></tr>
 	"}
 
-	var/datum/hive_status/normal/HN = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/HN = get_default_hive_type()
 	if(HN.living_xeno_ruler)
 		dat += "<tr><th colspan=3>Hive Ruler</th></tr>"
 		dat += "<tr[even ? " class='alt'" : ""]><td>[HN.living_xeno_ruler.xeno_caste.display_name]</td><td>[HN.living_xeno_ruler.name]</td></tr>"

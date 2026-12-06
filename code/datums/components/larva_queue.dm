@@ -79,7 +79,7 @@
 			action.set_toggle(TRUE)
 	else
 		// Leave the queue since they logged into an ineligible mob
-		var/datum/hive_status/normal/HS = GLOB.hive_datums[SSticker.mode.hive_type]
+		var/datum/hive_status/HS = get_default_hive_type()
 		HS.remove_from_larva_candidate_queue(waiter)
 
 /**
@@ -127,7 +127,7 @@
 	return FALSE
 
 /datum/action/join_larva_queue/action_activate()
-	var/datum/hive_status/normal/HS = GLOB.hive_datums[SSticker.mode.hive_type]
+	var/datum/hive_status/HS = get_default_hive_type()
 	if(HS.add_to_larva_candidate_queue(owner.client))
 		set_toggle(TRUE)
 		return
