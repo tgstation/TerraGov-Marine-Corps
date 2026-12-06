@@ -390,7 +390,7 @@
 	if((atom_flags & ON_BORDER) && (move_dir != (loc == user.loc ? dir : REVERSE_DIR(dir)))) //we only care about border objects actually blocking us
 		return AI_OBSTACLE_IGNORED
 	//todo:walkover stuff?
-	if(user.can_jump() && is_jumpable(user))
+	if(isliving(user) && user.can_jump() && is_jumpable(user))
 		return AI_OBSTACLE_JUMP
 	if(try_climb(user))
 		return AI_OBSTACLE_RESOLVED
