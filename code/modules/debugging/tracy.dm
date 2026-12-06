@@ -21,7 +21,7 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 
 /datum/tracy/Destroy()
 	if(enabled)
-		call_ext(TRACY_DLL_PATH, "destroy")()
+		disable()
 	return ..()
 
 /// Tries to initialize byond-tracy.
@@ -60,7 +60,6 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 	call_ext(TRACY_DLL_PATH, "destroy")()
 	enabled = FALSE
 	disabled = TRUE
-	return
 
 /datum/tracy/vv_edit_var(var_name, var_value)
 	return FALSE // no.

@@ -561,7 +561,7 @@ ADMIN_VERB(start_tracy, R_DEBUG, "Run Tracy Now", "Start running the byond-tracy
 		return
 
 	if(tgui_alert(user, "Are you super sure you wanna run tracy? it WILL lag the game and create big files.", "Confirm", list("ABORT ", "Start Tracy", " ABORT")) != "Start Tracy")
-		return //ask twice to be safe
+		return
 
 	else if(Tracy.error)
 		to_chat(user, span_danger("byond-tracy failed to initialize during an earlier attempt: [Tracy.error]"), avoid_highlighting = TRUE, type = MESSAGE_TYPE_DEBUG, confidential = TRUE)
