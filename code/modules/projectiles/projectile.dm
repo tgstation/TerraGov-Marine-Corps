@@ -800,6 +800,8 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 /mob/living/projectile_hit(atom/movable/projectile/proj, cardinal_move, uncrossing)
 	if(status_flags & INCORPOREAL)
 		return FALSE
+	if((proj.ammo.ammo_behavior_flags & AMMO_IGNORES_PRONE) && (lying_angle))
+		return FALSE
 	if(proj.firer == src)
 		return FALSE
 	if(lying_angle && src != proj.original_target)

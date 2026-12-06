@@ -528,7 +528,7 @@
 	name = "xray piercing bolt"
 	hud_state = "laser_xray"
 	icon_state = "xray"
-	ammo_behavior_flags = AMMO_ENERGY|AMMO_HITSCAN|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE|AMMO_NO_STRUCTURE_DAMAGE
+	ammo_behavior_flags = AMMO_ENERGY|AMMO_HITSCAN|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE|AMMO_NO_STRUCTURE_DAMAGE|AMMO_IGNORES_PRONE
 	damage = 25
 	penetration = 100
 	max_range = 10

@@ -82,6 +82,8 @@
 #define AMMO_SKIPS_ZOMBIE (1<<18)
 ///Ammo deals zero damage to walls and other structures
 #define AMMO_NO_STRUCTURE_DAMAGE (1<<19)
+///Ammo cannot hit mobs that are lying down, even if directly clicked on
+#define AMMO_IGNORES_PRONE (1<<20)
 
 //Gun defines for gun related thing. More in the projectile folder.
 //gun_features_flags
