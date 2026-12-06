@@ -548,11 +548,21 @@ ADMIN_VERB(debug_mc_dependencies, R_DEBUG, "Debug MC Dependencies", "Debug MC de
 	data.ui_interact(usr)
 
 ADMIN_VERB(start_tracy, R_DEBUG, "Run Tracy Now", "Start running the byond-tracy profiler immediately", ADMIN_CATEGORY_DEBUG)
-	if(tgui_alert(user, "Are you super sure you wanna run tracy? it WILL lag the game and create big files.", "Confirm", list("ABORT ", "Start Tracy", " ABORT")) != "Start Tracy")
+	if(Tracy.disabled)
+		to_chat(user, span_danger("Tracy was turned off already, cant get it back on!"), avoid_highlighting = TRUE, type = MESSAGE_TYPE_DEBUG, confidential = TRUE)
 		return
+
 	if(Tracy.enabled)
-		to_chat(user, span_warning("byond-tracy is already running!"), avoid_highlighting = TRUE, type = MESSAGE_TYPE_DEBUG, confidential = TRUE)
+		if(tgui_alert(user, "byond-tracy is already running! Once you stop it you cant turn it back on!!!", "Stop it?", list("Keep it running", "Stop Tracy")) != "Stop Tracy")
+			Tracy.disable()
+			message_admins(span_adminnotice("[key_name_admin(user)] disabled currently running tracy."))
+			log_admin("[key_name(user)] disabled currently running tracy.")
+			return
 		return
+
+	if(tgui_alert(user, "Are you super sure you wanna run tracy? it WILL lag the game and create big files.", "Confirm", list("ABORT ", "Start Tracy", " ABORT")) != "Start Tracy")
+		return //ask twice to be safe
+
 	else if(Tracy.error)
 		to_chat(user, span_danger("byond-tracy failed to initialize during an earlier attempt: [Tracy.error]"), avoid_highlighting = TRUE, type = MESSAGE_TYPE_DEBUG, confidential = TRUE)
 		return
@@ -574,8 +584,6 @@ ADMIN_VERB_CUSTOM_EXIST_CHECK(start_tracy)
 	return CONFIG_GET(flag/allow_tracy_start) && fexists(TRACY_DLL_PATH)
 
 ADMIN_VERB(queue_tracy, R_DEBUG, "Toggle Tracy Next Round", "Toggle running the byond-tracy profiler next round", ADMIN_CATEGORY_DEBUG)
-	if(tgui_alert(user, "Are you sure you wanna run tracy next round?", "Confirm", list("ABORT ", "Queue Tracy")) != "Queue Tracy")
-		return
 	if(fexists(TRACY_ENABLE_PATH))
 		fdel(TRACY_ENABLE_PATH)
 	else
