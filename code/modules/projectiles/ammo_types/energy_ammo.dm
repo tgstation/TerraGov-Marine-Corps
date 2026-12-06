@@ -528,21 +528,12 @@
 	name = "xray piercing bolt"
 	hud_state = "laser_xray"
 	icon_state = "xray"
-	ammo_behavior_flags = AMMO_ENERGY|AMMO_HITSCAN|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE
+	ammo_behavior_flags = AMMO_ENERGY|AMMO_HITSCAN|AMMO_PASS_THROUGH_TURF|AMMO_PASS_THROUGH_MOVABLE|AMMO_NO_STRUCTURE_DAMAGE
 	damage = 25
 	penetration = 100
 	max_range = 10
 	hitscan_effect_icon = "xray_beam"
-	on_pierce_multiplier = 0.9
-
-/datum/ammo/energy/lasgun/marine/xray/on_hit_turf(turf/target_turf, atom/movable/projectile/proj)
-	proj.proj_max_range -= 2
-
-/datum/ammo/energy/lasgun/marine/xray/on_hit_mob(turf/target_turf, atom/movable/projectile/proj)
-	proj.proj_max_range--
-
-/datum/ammo/energy/lasgun/marine/xray/on_hit_obj(obj/target_obj, atom/movable/projectile/proj)
-	proj.proj_max_range--
+	on_pierce_multiplier = 0.95
 
 /datum/ammo/energy/lasgun/marine/heavy_laser
 	ammo_behavior_flags = AMMO_TARGET_TURF|AMMO_BETTER_COVER_RNG|AMMO_ENERGY|AMMO_HITSCAN|AMMO_INCENDIARY

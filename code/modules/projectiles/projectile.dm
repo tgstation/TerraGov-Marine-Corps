@@ -1312,6 +1312,8 @@ So if we are on the 32th absolute pixel coordinate we are on tile 1, but if we a
 	. = ..()
 	if(.)
 		return
+	if(proj.ammo.ammo_behavior_flags & AMMO_NO_STRUCTURE_DAMAGE)
+		return FALSE
 
 	var/damage
 
