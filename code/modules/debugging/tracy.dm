@@ -11,8 +11,6 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 	VAR_FINAL/init_reason
 	/// A path to the file containing the output trace, if any.
 	VAR_FINAL/trace_path
-	/// Once disabled cant turn the tracy back on.
-	VAR_FINAL/disabled = FALSE
 
 /datum/tracy/New()
 	if(!isnull(Tracy))
@@ -21,13 +19,11 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 
 /datum/tracy/Destroy()
 	if(enabled)
-		disable()
+		call_ext(TRACY_DLL_PATH, "destroy")()
 	return ..()
 
 /// Tries to initialize byond-tracy.
 /datum/tracy/proc/enable(init_reason)
-	if(disabled)
-		CRASH("Tracy tried to run even after it was disabled!")
 	if(enabled)
 		return TRUE
 	src.init_reason = init_reason
@@ -54,11 +50,6 @@ GLOBAL_REAL(Tracy, /datum/tracy)
 		enabled = TRUE
 		SEND_TEXT(world.log, "byond-tracy initialized (no logfile)")
 		return TRUE
-
-/datum/tracy/proc/disable()
-	call_ext(TRACY_DLL_PATH, "destroy")()
-	enabled = FALSE
-	disabled = TRUE
 
 /datum/tracy/vv_edit_var(var_name, var_value)
 	return FALSE // no.
