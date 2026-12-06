@@ -16,7 +16,7 @@
 	///currently chosen ref to a template from tgui
 	var/current_template_ref
 
-/obj/machinery/computer/dropship_picker/attack_hand(mob/user)
+/obj/machinery/computer/dropship_picker/can_interact(mob/user)
 	if(!allowed(user))
 		balloon_alert(user, "You cannot access this!")
 		return FALSE
