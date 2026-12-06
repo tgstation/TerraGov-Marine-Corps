@@ -21,7 +21,7 @@
 		balloon_alert(user, "You cannot access this!")
 		return FALSE
 	if(dropship_selected)
-		balloon_alert(user, "Model has already been chosen!")
+		balloon_alert(user, "model has already been chosen!")
 		return FALSE
 	return ..()
 
@@ -94,7 +94,7 @@
 			var/obj/docking_port/mobile/shuttle = SSshuttle.action_load(template)
 			SSshuttle.moveShuttleQuickToDock(template.shuttle_id, dock_id)
 			shuttle.setTimer(0)
-			balloon_alert(usr, "Shuttle selected, locking.")
+			balloon_alert(usr, "shuttle selected, locking.")
 			ui.close()
 			log_game("[key_name(usr)] has picked the tadpole")
 	return TRUE
