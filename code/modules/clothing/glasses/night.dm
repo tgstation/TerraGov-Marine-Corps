@@ -95,6 +95,7 @@
 	icon_state = "m56sunglasses"
 	worn_icon_state = "m56sunglasses"
 	deactive_state = "degoggles_mesonsunglasses"
+	prescription = TRUE
 
 /obj/item/clothing/glasses/night/optgoggles
 	name = "\improper Optical imager ballistic goggles"
