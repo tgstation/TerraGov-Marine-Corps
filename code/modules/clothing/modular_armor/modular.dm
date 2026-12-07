@@ -126,7 +126,7 @@
 	light_range = 5
 
 	///Uniform type that is allowed to be worn with this.
-	var/allowed_uniform_type = /obj/item/clothing/under/marine
+	var/allowed_uniform_type = /obj/item/clothing/under
 
 /obj/item/clothing/suit/modular/apply_custom(mutable_appearance/standing, inhands, icon_used, state_used)
 	if(inhands)
