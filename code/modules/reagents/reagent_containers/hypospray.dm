@@ -740,13 +740,13 @@
 	. = ..()
 	if(!istype(user) || !in_range(A, user) || !user.Adjacent(A))
 		return FALSE
-	if(A == equipped_container)
-		clear_container()
-		user.balloon_alert(user, "[A] removed")
-		return
 	if(A == attached_storage)
 		clear_storage()
 		user.balloon_alert(user, "Detached from [A]")
+		return
+	if(A == equipped_container)
+		clear_container()
+		user.balloon_alert(user, "[A] removed")
 		return
 	if(istype(A, /obj/item/storage/belt/hermetic_hypospray))
 		attach_storage(A)
@@ -755,10 +755,13 @@
 	if(!istype(A, /obj/item/reagent_containers/hermetic_bottle))
 		user.balloon_alert(user, "Invalid target")
 		return
+	if(!(A in attached_storage?.contents))
+		A.balloon_alert(user, "Must be in your belt")
+		return
 	if(equipped_container)
 		clear_container()
 	equipped_container = A
-	RegisterSignal(equipped_container, COMSIG_QDELETING, PROC_REF(clear_container))
+	RegisterSignals(equipped_container, list(COMSIG_QDELETING, COMSIG_ITEM_REMOVED_INVENTORY), PROC_REF(clear_container))
 	name = equipped_container.name_label ? "[initial(name)] ([equipped_container.name_label])" : "[initial(name)]"
 	user.balloon_alert(user, "[equipped_container] equipped")
 	icon_state = "[initial(icon_state)]_connected"
@@ -787,9 +790,9 @@
 	UnregisterSignal(src, list(COMSIG_MOVABLE_PRE_THROW, COMSIG_ITEM_REMOVED_INVENTORY))
 
 /// Disconnects this item from its container.
-/obj/item/hermetic_hypospray/proc/clear_container(source, force)
+/obj/item/hermetic_hypospray/proc/clear_container(source)
 	SIGNAL_HANDLER
-	if(!equipped_container)
+	if(!equipped_container || (equipped_container in attached_storage?.contents))
 		return
 	UnregisterSignal(equipped_container, COMSIG_QDELETING)
 	equipped_container.icon_state = initial(equipped_container.icon_state)
