@@ -957,8 +957,8 @@
 	description_overlay = "Dy"
 
 /obj/item/reagent_containers/hermetic_bottle/meraderm
-	list_reagents = list(/datum/reagent/medicine/meralyne = 100, /datum/reagent/medicine/dermaline = 100)
-	amount_per_transfer_from_this = 20
+	list_reagents = list(/datum/reagent/medicine/meralyne = 30, /datum/reagent/medicine/dermaline = 30)
+	amount_per_transfer_from_this = 15
 	name_label = "MeraDerm"
 	description_overlay = "MD"
 
