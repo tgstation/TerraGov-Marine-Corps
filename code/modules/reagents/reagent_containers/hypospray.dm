@@ -787,6 +787,8 @@
 /// Disconnects this item from its container.
 /obj/item/hermetic_hypospray/proc/clear_container(source, force)
 	SIGNAL_HANDLER
+	if(!equipped_container)
+		return
 	UnregisterSignal(equipped_container, COMSIG_QDELETING)
 	equipped_container.icon_state = initial(equipped_container.icon_state)
 	equipped_container.update_icon()
@@ -829,7 +831,7 @@
 	. = ..()
 	if(name_label)
 		name = "[initial(name)] ([name_label])"
-	if(length(reagents.reagent_list) && description_overlay)
+	if(reagents && description_overlay)
 		update_icon()
 
 /obj/item/reagent_containers/hermetic_bottle/update_overlays()
@@ -857,18 +859,6 @@
 	if(!isxeno(user))
 		. += get_examine_info(user)
 
-// Returns some additional information regarding its contents.
-/obj/item/reagent_containers/hermetic_bottle/proc/get_examine_info(mob/user)
-	var/list/data = list()
-	data += "<b>Current transfer amount:</b> [amount_per_transfer_from_this]</br>"
-	if(reagents.total_volume)
-		data += "\n[span_notice("<b>Total Reagents:</b> [reagents.total_volume]/[volume]")]</br>"
-		for(var/datum/reagent/R AS in reagents.reagent_list)
-			data += "\t<b>[R.scannable ? R : "Unknown"]:</b> [R.volume] | [round(R.volume / max(0.01, reagents.total_volume * 0.01), 0.01)]%</br>"
-	else
-		data += "\n[span_notice("[src] is empty!")]"
-	return span_notice("[data.Join(" ")]")
-
 /obj/item/reagent_containers/hermetic_bottle/unique_action(mob/user, special_treatment)
 	ui_interact(user)
 
@@ -892,10 +882,7 @@
 	var/mob/user = usr
 	switch(action)
 		if("SetTransferAmount")
-			var/N = tgui_input_list(user, "Amount per transfer from this:", "[src]", possible_transfer_amounts)
-			if(!N)
-				return
-			amount_per_transfer_from_this = N
+			change_transfer_amount(user)
 		if("ChangeLabel")
 			var/str = copytext(reject_bad_text(input(user,"Change the bottle's label?", "Set label", "")), 1, MAX_NAME_LEN)
 			if(!length(str))
@@ -911,7 +898,6 @@
 				return
 			user.balloon_alert(user, "Tagged as \"[str]\".")
 			description_overlay = str
-			update_icon()
 		if("EmptyBottle")
 			if(tgui_alert(user, "Are you sure you want to empty [src]?", "Flush [src]:", list("Yes", "No")) != "Yes")
 				return
@@ -919,6 +905,25 @@
 				user.balloon_alert(user, "[src] flushed")
 				reagents.reaction(user.loc)
 				reagents.clear_reagents()
+	update_icon()
+
+/obj/item/reagent_containers/hermetic_bottle/change_transfer_amount(mob/living/user)
+	. = ..()
+	if(!.)
+		return
+	update_icon()
+
+/// Returns some additional information regarding its contents.
+/obj/item/reagent_containers/hermetic_bottle/proc/get_examine_info(mob/user)
+	var/list/data = list()
+	data += "<b>Current transfer amount:</b> [amount_per_transfer_from_this]</br>"
+	if(reagents.total_volume)
+		data += "\n[span_notice("<b>Total Reagents:</b> [reagents.total_volume]/[volume]")]</br>"
+		for(var/datum/reagent/R AS in reagents.reagent_list)
+			data += "\t<b>[R.scannable ? R : "Unknown"]:</b> [R.volume] | [round(R.volume / max(0.01, reagents.total_volume * 0.01), 0.01)]%</br>"
+	else
+		data += "\n[span_notice("[src] is empty!")]"
+	return span_notice("[data.Join(" ")]")
 
 /obj/item/reagent_containers/hermetic_bottle/bicaridine
 	list_reagents = list(/datum/reagent/medicine/bicaridine = 200)
