@@ -47,11 +47,15 @@
 
 /obj/structure/xeno/psychictower/Initialize(mapload, _hivenumber)
 	. = ..()
-	GLOB.hive_datums[hivenumber].psychictowers += src
+	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
+	hive.psychictowers += src
+	hive.update_tier_limits()
 	set_light(2, 2, LIGHT_COLOR_GREEN)
 
 /obj/structure/xeno/psychictower/Destroy()
-	GLOB.hive_datums[hivenumber].psychictowers -= src
+	var/datum/hive_status/hive = GLOB.hive_datums[hivenumber]
+	hive.psychictowers -= src
+	hive.update_tier_limits()
 	return ..()
 
 /obj/structure/xeno/psychictower/ex_act(severity)
