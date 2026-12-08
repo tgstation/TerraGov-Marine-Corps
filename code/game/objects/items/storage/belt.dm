@@ -338,6 +338,7 @@
 
 /obj/item/storage/belt/hermetic_hypospray/full/PopulateContents()
 	. = ..()
+	new /obj/item/paper/hermetic_hypospray(src)
 	new /obj/item/reagent_containers/hermetic_bottle/bicaridine(src)
 	new /obj/item/reagent_containers/hermetic_bottle/kelotane(src)
 	new /obj/item/reagent_containers/hermetic_bottle/tramadol(src)

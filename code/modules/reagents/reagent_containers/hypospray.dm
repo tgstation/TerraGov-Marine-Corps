@@ -780,6 +780,8 @@
 /// Detaches this item from its storage.
 /obj/item/hermetic_hypospray/proc/clear_storage(source, force)
 	SIGNAL_HANDLER
+	if(!attached_storage)
+		return
 	UnregisterSignal(attached_storage, COMSIG_QDELETING)
 	attached_storage = null
 	UnregisterSignal(src, list(COMSIG_MOVABLE_PRE_THROW, COMSIG_ITEM_REMOVED_INVENTORY))

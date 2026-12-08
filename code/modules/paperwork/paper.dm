@@ -632,3 +632,23 @@ then, for every time you included a field, increment fields. */
 	I signed on as an MP to uphold the principles of our government. We should be accountable to the law, even during times of war - and the rights of humankind are not up for debate. We took the company researcher into custody on account of multiple, heinous violations of these principles.
 	I suppose our sponsors disagree. So be it. I am making this record so that their voices are heard, even in some small way; we have brought the men who did these things to justice, for a time, but that time is nearly up.
 	Just because they are our enemy does not mean they should suff-"}
+
+/obj/item/paper/hermetic_hypospray
+	name = "M276 TacMed Administration set manual"
+	info = {"<b>How to use the M276 TacMed Administration set</b><br>
+	The M276 TacMed Administration set is different from the other corpsmen belts due to its own unique mechanisms.<br>
+	<br>
+	<b>M276 TacMed Administration Belt</b><br>
+	> Spawns with: a TacMed hermetic hypospray, a health analyzer, a usage manual, and 18 TacMed hermetic containers.<br>
+	> 12 of these containers come prefilled with standard chemicals, such as bicaridine, kelotane, tramadol, and so on.<br>
+	> This can be connected to a TacMed hermetic hypospray; when it is dropped, it is automatically placed inside of the belt again, similarly to how magharnesses put a dropped gun back in your inventory.<br>
+	<br>
+	<b>TacMed Hermetic Hypospray</b><br>
+	> This hypospray does not store chemicals. Instead, it can be attached to compatible containers, allowing it to draw chemicals directly from them when it is used.<br>
+	> When attached to a compatible canister, it will display some of its information, such as: tag, transfer amount, and current total volume.<br>
+	<b>TacMed Hermetic Bottle</b><br>
+	> These bottles can store up to 200 units of chemicals.<br>
+	> Bottles will automatically display: a tag, their transfer amount, and their contents's total volume. Connected hyposprays will mirror this information.<br>
+	> When attached to a compatible hypospray, using it will allow it to draw directly from its contents.<br>
+	> Right click allows you to set the transfer amount of each hermetic bottle. Connected hyposprays will use this transfer amount for injections.<br>
+	> Unique action allows you to configure: label, tag, and transfer amount. It also includes a button to empty the bottle's contents entirely."}
