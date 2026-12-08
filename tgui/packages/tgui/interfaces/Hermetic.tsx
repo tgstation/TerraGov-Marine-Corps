@@ -11,8 +11,7 @@ type Data = {
 
 export const Hermetic = (props) => {
   const { act, data } = useBackend<Data>();
-  const { TransferAmount, CurrentLabel, CurrentTag } =
-    data;
+  const { TransferAmount, CurrentLabel, CurrentTag } = data;
   return (
     <Window width={300} height={375}>
       <Section fill>
@@ -21,21 +20,21 @@ export const Hermetic = (props) => {
             Change Label
           </Button>
           <Box ml={2}>
-            <b>Current label: </b>
+            <b>Current label:</b>
             {CurrentLabel}
           </Box>
           <Button m={2} onClick={() => act('ChangeTag')}>
             Change Tag
           </Button>
           <Box ml={2}>
-            <b>Current tag: </b>
+            <b>Current tag:</b>
             {CurrentTag}
           </Box>
           <Button m={2} onClick={() => act('SetTransferAmount')}>
             Set Transfer Amount
           </Button>
           <Box ml={2}>
-            <b>Current transfer amount: </b>
+            <b>Current transfer amount:</b>
             {TransferAmount}
           </Box>
           <Button color={'red'} m={2} onClick={() => act('EmptyBottle')}>
