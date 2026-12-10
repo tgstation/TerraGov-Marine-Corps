@@ -9,6 +9,19 @@
 	max_rounds = 500
 	default_ammo = /datum/ammo/bullet/turret
 
+/obj/item/ammo_magazine/sentry/attackby(obj/item/I, mob/user, params)
+	. = ..()
+	if(. || !istype(I, /obj/item/ammo_magazine/sentry))
+		return
+	if(src != user.get_inactive_held_item())
+		to_chat(user, span_notice("Try holding [src] before you attempt to restock it."))
+		return
+	if(I.type != type)
+		to_chat(user, span_notice("Those aren't the same rounds."))
+		return
+	var/obj/item/ammo_magazine/sentry/mag = I
+	transfer_ammo(mag, user, mag.current_rounds)
+
 /obj/item/ammo_magazine/sentry/incendiary
 	name = "\improper M30I Incendiary box magazine (10x28mm Caseless)"
 	desc = "A drum of 500 Incendiary 10x28mm caseless rounds for the ST-571 sentry gun. Just feed it into the sentry gun's ammo port when its ammo is depleted."
