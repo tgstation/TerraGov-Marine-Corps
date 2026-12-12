@@ -276,7 +276,7 @@ WEAPONS
 /datum/supply_packs/weapons/tx55
 	name = "AR-55 OICW rifle"
 	contains = list(/obj/item/weapon/gun/rifle/tx55)
-	cost = 525
+	cost = 250
 
 /datum/supply_packs/weapons/recoillesskit
 	name = "RL-160 recoilless rifle kit"
