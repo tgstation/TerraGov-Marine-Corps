@@ -61,6 +61,11 @@ SUPPLIES
 	contains = list(/obj/item/toy/plush/royalqueen)
 	cost = 10
 
+/datum/supply_packs/supplies/expie_variety_pack
+	name = "Expie plushie variety pack"
+	contains = list(/obj/item/toy/plush/expie, /obj/item/toy/plush/expie/spinny_hat, /obj/item/toy/plush/expie/milky, /obj/item/toy/plush/expie/dune)
+	cost = 30 // 25% off, wowza!
+
 /datum/supply_packs/supplies/games
 	name = "Games crate"
 	contains = list(
