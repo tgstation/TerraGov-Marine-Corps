@@ -40,7 +40,7 @@
 	)
 	vary = TRUE
 	mid_length = 20
-	volume = 50
+	volume = 40
 	range = LOUD_SOUND_RANGE
 
 
@@ -49,7 +49,7 @@
 		'sound/vehicles/hover_tank/idle_1.ogg'=1,
 	)
 	mid_length = 20
-	volume = 50
+	volume = 40
 	range = LOUD_SOUND_RANGE
 
 /datum/looping_sound/som_tank_idle_interior
