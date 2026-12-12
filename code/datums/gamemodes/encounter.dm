@@ -67,8 +67,8 @@
 			SSpoints.supply_points[FACTION_SOM] += tower_req_value
 		else if(tower.owning_faction == FACTION_XENO)
 			xeno_cap_points += 1
-			SSpoints.add_tactical_psy_points(XENO_HIVE_NORMAL, tower_xeno_tactical_point_value)
-			SSpoints.add_strategic_psy_points(XENO_HIVE_NORMAL, tower_xeno_strategic_point_value)
+			SSpoints.add_tactical_psy_points(hive_type, tower_xeno_tactical_point_value)
+			SSpoints.add_strategic_psy_points(hive_type, tower_xeno_strategic_point_value)
 
 /datum/game_mode/hvh/combat_patrol/encounter/post_setup()
 	. = ..()
@@ -141,7 +141,7 @@
 	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
 	var/num_xenos = xeno_job.total_positions - xeno_job.current_positions //burrowed
 
-	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hive_type])
 		if(xeno.xeno_caste.caste_flags & CASTE_IS_A_MINION)
 			continue
 		num_xenos++
@@ -168,7 +168,7 @@
 	var/som_location
 	var/xeno_location
 
-	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+	for(var/mob/living/carbon/xenomorph/xeno AS in GLOB.alive_xeno_list_hive[hive_type])
 		if(xeno.xeno_caste.caste_flags & CASTE_IS_A_MINION)
 			continue
 		num_xenos++
@@ -178,7 +178,7 @@
 	if(num_tgmc)
 		tgmc_location = get_area(pick(player_list[2]))
 	if(num_xenos)
-		xeno_location = get_area(pick(GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL]))
+		xeno_location = get_area(pick(GLOB.alive_xeno_list_hive[hive_type]))
 
 	//Adjust the randomness there so everyone gets the same thing
 	var/num_tgmc_delta = BIOSCAN_DELTA(num_tgmc, delta)
@@ -202,7 +202,7 @@ Sensors indicate [num_som_delta || "no"] unknown lifeform signature[num_som_delt
 	priority_announce(marine_scan_input, marine_scan_name, sound = 'sound/AI/bioscan.ogg', color_override = "blue", receivers = (tgmc_list + GLOB.observer_list))
 
 	var/sound/sound = sound(get_sfx(SFX_QUEEN), channel = CHANNEL_ANNOUNCEMENTS, volume = 50)
-	for(var/mob/hearer in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+	for(var/mob/hearer in GLOB.alive_xeno_list_hive[hive_type])
 		SEND_SOUND(hearer, sound)
 		to_chat(hearer, assemble_alert(
 			title = "Queen Mother Report",

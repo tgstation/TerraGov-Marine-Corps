@@ -110,7 +110,7 @@
 		new /obj/structure/xeno/pherotower(i)
 
 	for(var/i in GLOB.xeno_spawner_turfs)
-		new /obj/structure/xeno/spawner(i, XENO_HIVE_NORMAL)
+		new /obj/structure/xeno/spawner(i, hive_type)
 
 	for(var/obj/effect/landmark/corpsespawner/corpse AS in GLOB.corpse_landmarks_list)
 		corpse.create_mob()
@@ -118,7 +118,7 @@
 	for(var/i in GLOB.sentry_crate_spawns)
 		new /obj/item/storage/box/crate/sentry(get_turf(i))
 
-	for(var/i in GLOB.alive_xeno_list_hive[XENO_HIVE_NORMAL])
+	for(var/i in GLOB.alive_xeno_list_hive[hive_type])
 		if(isxenolarva(i)) // Larva
 			var/mob/living/carbon/xenomorph/larva/X = i
 			X.evolution_stored = X.xeno_caste.evolution_threshold //Immediate roundstart evo for larva.
@@ -205,7 +205,7 @@
 /// Adds more xeno job slots if needed.
 /datum/game_mode/infestation/crash/proc/balance_scales()
 	SHOULD_NOT_SLEEP(TRUE)
-	var/datum/hive_status/normal/xeno_hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/xeno_hive = GLOB.hive_datums[hive_type]
 	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
 	// Spawn more xenos to help maintain the ratio.
 	var/xenomorphs_below_ratio = get_jobpoint_difference() / xeno_job.job_points_needed
@@ -221,7 +221,7 @@
 
 /// Gets the difference of job points between humans and xenos. Negative means too many xenos. Positive means too many humans.
 /datum/game_mode/infestation/crash/proc/get_jobpoint_difference()
-	var/datum/hive_status/normal/xeno_hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
+	var/datum/hive_status/normal/xeno_hive = GLOB.hive_datums[hive_type]
 	var/datum/job/xeno_job = SSjob.GetJobType(/datum/job/xenomorph)
 	var/total_xenos = xeno_hive.get_total_xeno_number() + (xeno_job.total_positions - xeno_job.current_positions)
 	return get_total_joblarvaworth() - (total_xenos * xeno_job.job_points_needed)

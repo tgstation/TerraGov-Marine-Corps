@@ -198,8 +198,7 @@ GLOBAL_PROTECT(exp_specialmap)
 				continue
 			GLOB.round_statistics.larva_from_marine_spawning += adjusted_jobworth_list[index] / scaled_job.job_points_needed
 		scaled_job.add_job_points(adjusted_jobworth_list[index])
-	var/datum/hive_status/normal_hive = GLOB.hive_datums[XENO_HIVE_NORMAL]
-	normal_hive.update_tier_limits()
+	get_default_hive_type().update_tier_limits()
 	return TRUE
 
 /datum/job/proc/free_job_positions(amount)

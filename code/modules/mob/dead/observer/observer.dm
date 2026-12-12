@@ -202,7 +202,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 			return
 		var/mob/dead/observer/ghost = usr
 
-		var/datum/hive_status/normal/HS = GLOB.hive_datums[XENO_HIVE_NORMAL]
+		var/datum/hive_status/HS = get_default_hive_type()
 		if(LAZYFIND(HS.candidates, ghost.client))
 			to_chat(ghost, span_warning("You are already in the queue to become a Xenomorph."))
 			return
@@ -222,7 +222,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 	else if(href_list["track_xeno_name"])
 		var/xeno_name = href_list["track_xeno_name"]
-		for(var/Y in GLOB.hive_datums[XENO_HIVE_NORMAL].get_all_xenos())
+		for(var/Y in get_default_hive_type().get_all_xenos())
 			var/mob/living/carbon/xenomorph/X = Y
 			if(isnum(X.nicknumber))
 				if(num2text(X.nicknumber) != xeno_name)
@@ -235,7 +235,7 @@ GLOBAL_VAR_INIT(observer_default_invisibility, INVISIBILITY_OBSERVER)
 
 	else if(href_list["track_silo_number"])
 		var/silo_number = href_list["track_silo_number"]
-		for(var/obj/structure/xeno/silo/resin_silo in GLOB.xeno_resin_silos_by_hive[XENO_HIVE_NORMAL])
+		for(var/obj/structure/xeno/silo/resin_silo in GLOB.xeno_resin_silos_by_hive[get_default_hive_type()])
 			if(num2text(resin_silo.number_silo) == silo_number)
 				var/mob/dead/observer/ghost = usr
 				ghost.abstract_move(resin_silo.loc)
