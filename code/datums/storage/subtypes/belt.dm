@@ -110,6 +110,20 @@
 		/obj/item/storage/syringe_case,
 	))
 
+/datum/storage/belt/hermetic_hypospray
+	storage_slots = 21
+	max_storage_space = 60
+	max_w_class = WEIGHT_CLASS_NORMAL
+
+/datum/storage/belt/hermetic_hypospray/New(atom/parent)
+	. = ..()
+	set_holdable(list(
+		/obj/item/healthanalyzer,
+		/obj/item/reagent_containers/hermetic_bottle,
+		/obj/item/hermetic_hypospray,
+		/obj/item/paper/hermetic_hypospray
+	))
+
 /datum/storage/belt/security
 	storage_slots = 7
 	max_w_class = WEIGHT_CLASS_NORMAL

@@ -646,3 +646,353 @@
 		/datum/reagent/medicine/quickclot = 120,
 	)
 	description_overlay = "Qk"
+
+
+// ***************************************
+// *********** Hermetic Hypospray
+// ***************************************
+/obj/item/hermetic_hypospray
+	name = "\improper TacMed hermetic hypospray"
+	desc = "A unique hypospray designed to connect to compatible containers and draw chemicals directly from them. Attaches to the M276 TacMed Administration belt to prevent its loss."
+	icon = 'icons/obj/items/syringe.dmi'
+	icon_state = "hermetichypo"
+	worn_icon_state = "hypo"
+	equip_slot_flags = ITEM_SLOT_BELT
+	item_flags = NOBLUDGEON
+	/// The storage that this item is attached to.
+	var/obj/item/storage/belt/hermetic_hypospray/attached_storage
+	/// The canister currently equipped to this item.
+	var/obj/item/reagent_containers/hermetic_bottle/equipped_container
+
+/obj/item/hermetic_hypospray/Destroy()
+	UnregisterSignal(src, list(COMSIG_MOVABLE_PRE_THROW, COMSIG_ITEM_REMOVED_INVENTORY))
+	clear_storage()
+	clear_container()
+	return ..()
+
+/obj/item/hermetic_hypospray/update_overlays()
+	. = ..()
+	if(!equipped_container?.reagents)
+		return
+	var/mutable_appearance/volume_text = mutable_appearance('icons/misc/12x12.dmi')
+	volume_text.pixel_w = -1
+	volume_text.pixel_y = 1
+	volume_text.maptext = MAPTEXT_TINY_UNICODE("<div align='right'>[equipped_container.reagents.total_volume]</div>")
+	. += volume_text
+	var/mutable_appearance/transfer_text = mutable_appearance('icons/misc/12x12.dmi')
+	transfer_text.pixel_w = -1
+	transfer_text.pixel_z = 8
+	transfer_text.maptext = MAPTEXT_TINY_UNICODE("<div align='right'>[equipped_container.amount_per_transfer_from_this]</div>")
+	. += transfer_text
+	if(!equipped_container.description_overlay)
+		return
+	var/mutable_appearance/tag_text = mutable_appearance('icons/misc/12x12.dmi')
+	tag_text.pixel_w = 2
+	tag_text.pixel_z = 23
+	tag_text.maptext = MAPTEXT_TINY_UNICODE(equipped_container.description_overlay)
+	. += tag_text
+
+/obj/item/hermetic_hypospray/examine(mob/user)
+	. = ..()
+	if(!isxeno(user) && equipped_container)
+		. += EXAMINE_SECTION_BREAK + "<b>Currently attached to:</b> [equipped_container]</br>" + equipped_container.get_examine_info(user)
+
+/obj/item/hermetic_hypospray/attack_self(mob/user)
+	. = ..()
+	afterattack(user, user)
+
+/obj/item/hermetic_hypospray/afterattack(atom/A, mob/user, has_proximity, click_parameters)
+	. = ..()
+	if(!istype(user) || !in_range(A, user) || !user.Adjacent(A))
+		return FALSE
+	if(!equipped_container)
+		user.balloon_alert(user, "No container attached")
+		return
+	if(!equipped_container.reagents.total_volume)
+		user.balloon_alert(user, "Container is empty")
+		return
+	if(equipped_container.reagents.has_reagent(/datum/reagent/medicalnanites) && A != user)
+		user.balloon_alert(user, "Cannot inject nanites to others")
+		return
+	if(!iscarbon(A))
+		A.balloon_alert(user, "[A] is an invalid target")
+		return
+	var/mob/living/carbon/C = A
+	if(!C.is_injectable() || (C.species.species_flags & NO_CHEM_METABOLIZATION) || (C.species.species_flags & IS_SYNTHETIC))
+		C.balloon_alert(user, "Cannot inject [C.name]")
+		return
+	var/list/injected = list()
+	for(var/datum/reagent/R in equipped_container.reagents.reagent_list)
+		injected += R.name
+	log_combat(user, C, "injected", src, "Reagents: [english_list(injected)]")
+	balloon_alert(user, "Injects [C]")
+	to_chat(C, span_warning("You feel a tiny prick!")) // inject self doubleposting
+	equipped_container.record_reagent_consumption(min(equipped_container.amount_per_transfer_from_this, equipped_container.reagents.total_volume), injected, user, C)
+	user.changeNext_move(3)
+	playsound(loc, 'sound/items/hypospray.ogg', 50, 1)
+	equipped_container.reagents.reaction(C, INJECT, min(equipped_container.amount_per_transfer_from_this, equipped_container.reagents.total_volume) / equipped_container.reagents.total_volume)
+	var/trans = equipped_container.reagents.trans_to(C, equipped_container.amount_per_transfer_from_this)
+	to_chat(user, span_notice("[trans] units injected from [equipped_container]. [equipped_container.reagents.total_volume] units remaining."))
+	update_icon()
+	return TRUE
+
+/obj/item/hermetic_hypospray/afterattack_alternate(atom/A, mob/living/user)
+	. = ..()
+	if(!istype(user) || !in_range(A, user) || !user.Adjacent(A))
+		return FALSE
+	if(A == attached_storage)
+		clear_storage()
+		user.balloon_alert(user, "Detached from [A]")
+		return
+	if(A == equipped_container)
+		clear_container()
+		user.balloon_alert(user, "[A] removed")
+		return
+	if(istype(A, /obj/item/storage/belt/hermetic_hypospray))
+		attach_storage(A)
+		user.balloon_alert(user, "Attached to [A]")
+		return
+	if(!istype(A, /obj/item/reagent_containers/hermetic_bottle))
+		user.balloon_alert(user, "Invalid target")
+		return
+	if(!(A in attached_storage?.contents))
+		A.balloon_alert(user, "Must be in your belt")
+		return
+	if(equipped_container)
+		clear_container()
+	equipped_container = A
+	RegisterSignals(equipped_container, list(COMSIG_QDELETING, COMSIG_ITEM_REMOVED_INVENTORY), PROC_REF(clear_container))
+	name = equipped_container.name_label ? "[initial(name)] ([equipped_container.name_label])" : "[initial(name)]"
+	user.balloon_alert(user, "[equipped_container] equipped")
+	icon_state = "[initial(icon_state)]_connected"
+	update_icon()
+	equipped_container.icon_state = "[equipped_container.icon_state]_connected"
+	equipped_container.update_icon()
+
+/// Attaches this item to a given storage option.
+/obj/item/hermetic_hypospray/proc/attach_storage(obj/item/storage/belt/hermetic_hypospray/storage_option)
+	if(!storage_option)
+		return
+	if(attached_storage)
+		UnregisterSignal(attached_storage, COMSIG_QDELETING)
+	attached_storage = storage_option
+	RegisterSignal(attached_storage, COMSIG_QDELETING, PROC_REF(clear_storage))
+	RegisterSignal(src, COMSIG_MOVABLE_PRE_THROW, PROC_REF(cancel_throw))
+	RegisterSignal(src, COMSIG_ITEM_REMOVED_INVENTORY, PROC_REF(attempt_reequip))
+
+/// Detaches this item from its storage.
+/obj/item/hermetic_hypospray/proc/clear_storage(source, force)
+	SIGNAL_HANDLER
+	if(!attached_storage)
+		return
+	UnregisterSignal(attached_storage, COMSIG_QDELETING)
+	attached_storage = null
+	UnregisterSignal(src, list(COMSIG_MOVABLE_PRE_THROW, COMSIG_ITEM_REMOVED_INVENTORY))
+
+/// Disconnects this item from its container.
+/obj/item/hermetic_hypospray/proc/clear_container(source)
+	SIGNAL_HANDLER
+	if(!equipped_container || (equipped_container in attached_storage?.contents))
+		return
+	UnregisterSignal(equipped_container, COMSIG_QDELETING)
+	equipped_container.icon_state = initial(equipped_container.icon_state)
+	equipped_container.update_icon()
+	equipped_container = null
+	icon_state = initial(icon_state)
+	update_icon()
+
+/// Prevents this item from being thrown.
+/obj/item/hermetic_hypospray/proc/cancel_throw(source)
+	SIGNAL_HANDLER
+	return COMPONENT_MOVABLE_BLOCK_PRE_THROW
+
+/// Tries to reequip this item to the storage it is attached to.
+/obj/item/hermetic_hypospray/proc/attempt_reequip(source, mob/user)
+	SIGNAL_HANDLER
+	if(!istype(user) || !isturf(loc))
+		return
+	INVOKE_ASYNC(attached_storage.storage_datum, TYPE_PROC_REF(/datum/storage, handle_item_insertion), src, FALSE, user)
+
+
+/obj/item/reagent_containers/hermetic_bottle
+	name = "\improper TacMed hermetic bottle"
+	desc = "A hermetic bottle for medical chemicals, designed specifically for the M276 TacMed Administration set. Connects to a compatible hypospray and allows it to draw chemicals directly from this container's contents."
+	icon = 'icons/obj/items/chemistry.dmi'
+	icon_state = "hermeticbottle"
+	worn_icon_state = "bottle"
+	fill_icon_state = "hermetic"
+	fill_icon_thresholds = list(0, 20, 40, 60, 80, 100)
+	w_class = WEIGHT_CLASS_NORMAL
+	amount_per_transfer_from_this = 10
+	possible_transfer_amounts = list(1, 5, 10, 15, 25, 50, 100, 200)
+	volume = 200
+	reagent_flags = REFILLABLE|DRAINABLE
+	/// Label applied after this item's name. Used for the sake of distinction.
+	var/name_label
+	/// Small overlay shown on the item. Used to hint at its contents.
+	var/description_overlay = ""
+
+/obj/item/reagent_containers/hermetic_bottle/Initialize(mapload)
+	. = ..()
+	if(name_label)
+		name = "[initial(name)] ([name_label])"
+	if(reagents && description_overlay)
+		update_icon()
+
+/obj/item/reagent_containers/hermetic_bottle/update_overlays()
+	. = ..()
+	if(reagents)
+		var/mutable_appearance/volume_text = mutable_appearance('icons/misc/12x12.dmi')
+		volume_text.pixel_w = -1
+		volume_text.pixel_z = 1
+		volume_text.maptext = MAPTEXT_TINY_UNICODE("<div align='right'>[reagents.total_volume]</div>")
+		. += volume_text
+		var/mutable_appearance/transfer_text = mutable_appearance('icons/misc/12x12.dmi')
+		transfer_text.pixel_w = -1
+		transfer_text.pixel_z = 8
+		transfer_text.maptext = MAPTEXT_TINY_UNICODE("<div align='right'>[amount_per_transfer_from_this]</div>")
+		. += transfer_text
+	if(description_overlay)
+		var/mutable_appearance/tag_text = mutable_appearance('icons/misc/12x12.dmi')
+		tag_text.pixel_w = 2
+		tag_text.pixel_z = 23
+		tag_text.maptext = MAPTEXT_TINY_UNICODE(description_overlay)
+		. += tag_text
+
+/obj/item/reagent_containers/hermetic_bottle/examine(mob/user)
+	. = ..()
+	if(!isxeno(user))
+		. += get_examine_info(user)
+
+/obj/item/reagent_containers/hermetic_bottle/unique_action(mob/user, special_treatment)
+	ui_interact(user)
+
+/obj/item/reagent_containers/hermetic_bottle/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Hermetic", initial(name))
+		ui.open()
+
+/obj/item/reagent_containers/hermetic_bottle/ui_data(mob/user)
+	var/list/data = list()
+	data["TransferAmount"] = amount_per_transfer_from_this
+	data["CurrentLabel"] = name_label
+	data["CurrentTag"] = description_overlay
+	return data
+
+/obj/item/reagent_containers/hermetic_bottle/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	var/mob/user = usr
+	switch(action)
+		if("SetTransferAmount")
+			change_transfer_amount(user)
+		if("ChangeLabel")
+			var/str = copytext(reject_bad_text(input(user,"Change the bottle's label?", "Set label", "")), 1, MAX_NAME_LEN)
+			if(!length(str))
+				user.balloon_alert(user, "Invalid text")
+				return
+			user.balloon_alert(user, "Labeled as \"[str]\".")
+			name = "[initial(name)] ([str])"
+			name_label = str
+		if("ChangeTag")
+			var/str = copytext(reject_bad_text(input(user,"Change the bottle's tag?", "Set tag", "")), 1, MAX_NAME_HYPO)
+			if(!length(str))
+				user.balloon_alert(user, "Invalid text")
+				return
+			user.balloon_alert(user, "Tagged as \"[str]\".")
+			description_overlay = str
+		if("EmptyBottle")
+			if(tgui_alert(user, "Are you sure you want to empty [src]?", "Flush [src]:", list("Yes", "No")) != "Yes")
+				return
+			if(isturf(user.loc))
+				user.balloon_alert(user, "[src] flushed")
+				reagents.reaction(user.loc)
+				reagents.clear_reagents()
+	update_icon()
+
+/obj/item/reagent_containers/hermetic_bottle/change_transfer_amount(mob/living/user)
+	. = ..()
+	if(!.)
+		return
+	update_icon()
+
+/// Returns some additional information regarding its contents.
+/obj/item/reagent_containers/hermetic_bottle/proc/get_examine_info(mob/user)
+	var/list/data = list()
+	data += "<b>Current transfer amount:</b> [amount_per_transfer_from_this]</br>"
+	if(reagents.total_volume)
+		data += "\n[span_notice("<b>Total Reagents:</b> [reagents.total_volume]/[volume]")]</br>"
+		for(var/datum/reagent/R AS in reagents.reagent_list)
+			data += "\t<b>[R.scannable ? R : "Unknown"]:</b> [R.volume] | [round(R.volume / max(0.01, reagents.total_volume * 0.01), 0.01)]%</br>"
+	else
+		data += "\n[span_notice("[src] is empty!")]"
+	return span_notice("[data.Join(" ")]")
+
+/obj/item/reagent_containers/hermetic_bottle/bicaridine
+	list_reagents = list(/datum/reagent/medicine/bicaridine = 200)
+	name_label = "Bicaridine"
+	description_overlay = "Bi"
+
+/obj/item/reagent_containers/hermetic_bottle/kelotane
+	list_reagents = list(/datum/reagent/medicine/kelotane = 200)
+	name_label = "Kelotane"
+	description_overlay = "Ke"
+
+/obj/item/reagent_containers/hermetic_bottle/tramadol
+	list_reagents = list(/datum/reagent/medicine/tramadol = 200)
+	name_label = "Tramadol"
+	description_overlay = "Ta"
+
+/obj/item/reagent_containers/hermetic_bottle/tricordrazine
+	list_reagents = list(/datum/reagent/medicine/tricordrazine = 200)
+	name_label = "Tricordrazine"
+	description_overlay = "Ti"
+
+/obj/item/reagent_containers/hermetic_bottle/dylovene
+	list_reagents = list(/datum/reagent/medicine/dylovene = 200)
+	amount_per_transfer_from_this = 3
+	name_label = "Dylovene"
+	description_overlay = "Dy"
+
+/obj/item/reagent_containers/hermetic_bottle/meraderm
+	list_reagents = list(/datum/reagent/medicine/meralyne = 30, /datum/reagent/medicine/dermaline = 30)
+	amount_per_transfer_from_this = 15
+	name_label = "MeraDerm"
+	description_overlay = "MD"
+
+/obj/item/reagent_containers/hermetic_bottle/inaprovaline
+	list_reagents = list(/datum/reagent/medicine/inaprovaline = 200)
+	amount_per_transfer_from_this = 15
+	name_label = "Inaprovaline"
+	description_overlay = "In"
+
+/obj/item/reagent_containers/hermetic_bottle/isotonic
+	list_reagents = list(/datum/reagent/medicine/saline_glucose = 200)
+	amount_per_transfer_from_this = 15
+	name_label = "Isotonic"
+	description_overlay = "Is"
+
+/obj/item/reagent_containers/hermetic_bottle/spaceacillin
+	list_reagents = list(/datum/reagent/medicine/spaceacillin = 200)
+	amount_per_transfer_from_this = 5
+	name_label = "Spaceacillin"
+	description_overlay = "Sp"
+
+/obj/item/reagent_containers/hermetic_bottle/quick_clot
+	list_reagents = list(/datum/reagent/medicine/quickclot = 200)
+	name_label = "Quick Clot"
+	description_overlay = "Qk"
+
+/obj/item/reagent_containers/hermetic_bottle/imidazoline_alkysine
+	list_reagents = list(/datum/reagent/medicine/imidazoline = 100, /datum/reagent/medicine/alkysine = 100)
+	amount_per_transfer_from_this = 10
+	name_label = "ImiAlky"
+	description_overlay = "IA"
+
+/obj/item/reagent_containers/hermetic_bottle/hypervene
+	list_reagents = list(/datum/reagent/hypervene = 200)
+	amount_per_transfer_from_this = 3
+	name_label = "Hypervene"
+	description_overlay = "Hy"

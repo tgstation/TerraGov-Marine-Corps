@@ -329,6 +329,37 @@
 	new /obj/item/storage/syringe_case/meraderm(src)
 	new /obj/item/reagent_containers/hypospray/advanced/meraderm(src)
 
+/obj/item/storage/belt/hermetic_hypospray
+	name = "\improper M276 TacMed Administration belt"
+	desc = "A specialized configuration of the TGMC's standard M276 belt, designed to transport a unique hypospray and various hermetic medicine bottles. It comes equipped with a mechanism to keep the hypospray in place."
+	icon_state = "medicbag_upp"
+	worn_icon_state = "medicbag"
+	storage_type = /datum/storage/belt/hermetic_hypospray
+
+/obj/item/storage/belt/hermetic_hypospray/full/PopulateContents()
+	. = ..()
+	new /obj/item/paper/hermetic_hypospray(src)
+	new /obj/item/reagent_containers/hermetic_bottle/bicaridine(src)
+	new /obj/item/reagent_containers/hermetic_bottle/kelotane(src)
+	new /obj/item/reagent_containers/hermetic_bottle/tramadol(src)
+	new /obj/item/reagent_containers/hermetic_bottle/tricordrazine(src)
+	new /obj/item/reagent_containers/hermetic_bottle/dylovene(src)
+	new /obj/item/reagent_containers/hermetic_bottle/meraderm(src)
+	new /obj/item/reagent_containers/hermetic_bottle/inaprovaline(src)
+	new /obj/item/reagent_containers/hermetic_bottle/isotonic(src)
+	new /obj/item/reagent_containers/hermetic_bottle/spaceacillin(src)
+	new /obj/item/reagent_containers/hermetic_bottle/quick_clot(src)
+	new /obj/item/reagent_containers/hermetic_bottle/imidazoline_alkysine(src)
+	new /obj/item/reagent_containers/hermetic_bottle/hypervene(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/reagent_containers/hermetic_bottle(src)
+	new /obj/item/healthanalyzer(src)
+	var/obj/item/hermetic_hypospray/new_hypo = new(src)
+	new_hypo.attach_storage(src)
 
 /obj/item/storage/belt/security
 	name = "\improper M276 pattern security rig"
