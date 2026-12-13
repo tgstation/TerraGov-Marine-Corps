@@ -103,6 +103,8 @@
 	if(istype(proj.ammo, /datum/ammo/xeno) && !(resistance_flags & XENO_DAMAGEABLE))
 		return
 	. = ..()
+	if(proj.ammo.ammo_behavior_flags & AMMO_NO_STRUCTURE_DAMAGE)
+		return
 	if(proj.damage < 1)
 		return
 	if(proj.damage > 30)
