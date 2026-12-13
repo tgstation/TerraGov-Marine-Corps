@@ -126,7 +126,7 @@
 	light_range = 5
 
 	///Uniform type that is allowed to be worn with this.
-	var/allowed_uniform_type = /obj/item/clothing/under/marine
+	var/allowed_uniform_type = /obj/item/clothing/under
 
 /obj/item/clothing/suit/modular/apply_custom(mutable_appearance/standing, inhands, icon_used, state_used)
 	if(inhands)
@@ -214,7 +214,6 @@
 	desc = "A light armor, if you can even call it that, for marines that want to have agility in exchange for protection. Alt-Click to remove attached items. Use it to toggle the built-in flashlight."
 	icon_state = "rownin_skeleton"
 	worn_icon_state = "rownin_skeleton"
-	allowed_uniform_type = /obj/item/clothing/under
 	attachments_allowed = list(
 		/obj/item/armor_module/module/better_shoulder_lamp,
 		/obj/item/armor_module/module/valkyrie_autodoc,
@@ -260,7 +259,6 @@
 	colorable_allowed = PRESET_COLORS_ALLOWED
 	colorable_colors = LEGACY_ARMOR_PALETTES_LIST
 	greyscale_colors = ARMOR_PALETTE_BLACK
-	allowed_uniform_type = /obj/item/clothing/under
 	attachments_allowed = list(
 
 		/obj/item/armor_module/armor/chest/marine/hardsuit/syndicate_markfive,
@@ -311,7 +309,6 @@
 	colorable_allowed = PRESET_COLORS_ALLOWED
 	colorable_colors = ARMOR_PALETTES_LIST
 	greyscale_colors = ARMOR_PALETTE_BLACK
-	allowed_uniform_type = /obj/item/clothing/under
 	attachments_allowed = list(
 
 		/obj/item/armor_module/armor/chest/marine/vsd_hardsuit,
