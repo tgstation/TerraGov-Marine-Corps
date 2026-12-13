@@ -762,7 +762,6 @@
 	name = "plasma bolt"
 	icon_state = "pulse2"
 	hud_state = "plasma"
-	armor_type = LASER
 	shell_speed = 4
 	accurate_range = 15
 	damage = 40
