@@ -265,6 +265,7 @@
 	storage_datum.max_w_class = WEIGHT_CLASS_NORMAL
 	storage_datum.storage_slots = 2
 	storage_datum.draw_mode = FALSE
+	storage_datum.prefer_full_mags_on_draw = TRUE
 	storage_datum.set_holdable(can_hold_list = list(
 		/obj/item/ammo_magazine/rifle,
 		/obj/item/ammo_magazine/smg,

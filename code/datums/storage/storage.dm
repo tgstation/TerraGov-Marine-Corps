@@ -96,6 +96,8 @@
 	var/allow_drawing_method
 	///FALSE = will open the inventory if you click on the storage container, TRUE = will draw from the inventory if you click on the storage container
 	var/draw_mode = FALSE
+	///TRUE = when drawing, right-click grabs the fullest magazine and ctrl-click the emptiest, FALSE = normal behaviour
+	var/prefer_full_mags_on_draw = FALSE
 	///FALSE = pick one at a time, TRUE = pick all on tile
 	var/collection_mode = TRUE
 	///BubbleWrap - if set, can be folded (when empty) into a sheet of cardboard
@@ -333,7 +335,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
 		if(draw_mode && ishuman(user) && length(parent.contents))
-			item_to_attack = parent.contents[length(parent.contents)]
+			item_to_attack = get_drawable_item()
 			INVOKE_ASYNC(item_to_attack, TYPE_PROC_REF(/atom/movable, attack_hand), user)
 			return COMPONENT_NO_ATTACK_HAND
 		else if(can_open(user))
@@ -1029,6 +1031,40 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		else
 			parent.verbs -= /datum/storage/verb/toggle_draw_mode
 
+//for var/prefer_full_mags_on_draw
+/datum/storage/proc/get_drawable_item(start_from_left = FALSE)
+	var/list/contents = parent.contents
+	if(!prefer_full_mags_on_draw || !length(contents))
+		return start_from_left ? contents[1] : contents[length(contents)]
+
+	var/obj/item/best_magazine
+	var/best_fill = start_from_left ? 1000000 : -1
+
+	for(var/index in 1 to length(contents))
+		var/obj/item/candidate = contents[start_from_left ? index : (length(contents) - index + 1)]
+		var/obj/item/ammo_magazine/magazine = candidate
+		if(!istype(magazine))
+			if(!start_from_left)
+				return candidate
+			continue
+
+		var/fill = max(0, magazine.current_rounds) / max(1, magazine.max_rounds)
+		if(start_from_left)
+			if(fill < best_fill)
+				best_fill = fill
+				best_magazine = magazine
+		else
+			if(fill >= 1)
+				return magazine
+			if(fill > best_fill)
+				best_fill = fill
+				best_magazine = magazine
+
+	if(best_magazine)
+		return best_magazine
+
+	return start_from_left ? contents[1] : contents[length(contents)]
+
 /**
  * Attempts to get the first possible object from this container
  *
@@ -1047,5 +1083,5 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		if(holstered_item in parent.contents)
 			holstered_item.attack_hand(user)
 			return
-	var/obj/item/drawn_item = start_from_left ? parent.contents[1] : parent.contents[length(parent.contents)]
+	var/obj/item/drawn_item = get_drawable_item(start_from_left)
 	drawn_item.attack_hand(user)

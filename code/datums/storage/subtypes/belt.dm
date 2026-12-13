@@ -1,5 +1,6 @@
 /datum/storage/belt
 	allow_drawing_method = TRUE
+	prefer_full_mags_on_draw = TRUE
 
 /datum/storage/belt/champion
 	storage_slots = 1

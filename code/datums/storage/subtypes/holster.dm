@@ -173,6 +173,7 @@
 	storage_slots = 7
 	max_storage_space = 15
 	max_w_class = WEIGHT_CLASS_NORMAL
+	prefer_full_mags_on_draw = TRUE
 
 /datum/storage/holster/belt/New(atom/parent)
 	. = ..()
