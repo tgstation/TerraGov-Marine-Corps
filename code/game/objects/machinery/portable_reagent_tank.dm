@@ -196,8 +196,8 @@
 /obj/item/storage/reagent_tank/bktt
 	name = "portable BKTT-mix dispenser"
 	starting_reagents = list(
-		/datum/reagent/medicine/bicaridine = 750,
-		/datum/reagent/medicine/kelotane = 750,
-		/datum/reagent/medicine/tramadol = 750,
-		/datum/reagent/medicine/tricordrazine = 750,
+		/datum/reagent/medicine/bicaridine = 856,
+		/datum/reagent/medicine/kelotane = 856,
+		/datum/reagent/medicine/tramadol = 428,
+		/datum/reagent/medicine/tricordrazine = 856,
 	)
