@@ -167,6 +167,12 @@
 "akE" = (
 /turf/open/floor/mainship/stripesquare,
 /area/centcom/supplypod/loading/one)
+"alG" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor,
+/area/tdome)
 "amL" = (
 /obj/structure/table,
 /obj/item/reagent_containers/glass/beaker/cryoxadone{
@@ -396,9 +402,10 @@
 /turf/open/floor/plating/ground/mars/random/cave,
 /area/centcom/valhalla)
 "awi" = (
-/obj/item/ore/iron,
-/turf/open/floor/plating/ground/mars/random/cave,
-/area/centcom/valhalla)
+/obj/structure/table/wood,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
+/turf/open/floor/wood,
+/area/tdome/tdomeobserve)
 "awP" = (
 /obj/machinery/computer/atmoscontrol,
 /turf/open/floor/tile/vault{
@@ -928,10 +935,14 @@
 	},
 /area/centcom/valhalla)
 "aXQ" = (
-/obj/item/ore/iron,
-/obj/structure/girder,
-/turf/open/floor/plating/ground/mars/random/cave,
-/area/centcom/valhalla)
+/obj/structure/table/wood,
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = -5;
+	pixel_y = -3
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food,
+/turf/open/floor/wood,
+/area/tdome/tdomeobserve)
 "aYe" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/firedoor,
@@ -1044,6 +1055,7 @@
 /obj/item/reagent_containers/food/drinks/britcup,
 /obj/effect/spawner/random/food_or_drink/drink_alcohol_bottle,
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "bcQ" = (
@@ -1226,6 +1238,13 @@
 "boC" = (
 /turf/closed/mineral/smooth,
 /area/centcom/valhalla/xenocave)
+"bpe" = (
+/obj/structure/prop/holidays/string_lights/corner,
+/obj/structure/prop/holidays/string_lights{
+	dir = 8
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "bqF" = (
 /obj/item/explosive/grenade/flare/on,
 /turf/open/floor/plating/ground/mars/random/cave,
@@ -1445,6 +1464,12 @@
 /obj/effect/turf_decal/warning_stripes/thick/corner,
 /turf/open/floor/gcircuit,
 /area/centcom/valhalla)
+"bKL" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "bLb" = (
 /obj/structure/closet/emcloset,
 /obj/effect/turf_decal/warning_stripes/thick,
@@ -1864,6 +1889,10 @@
 	pixel_y = 1
 	},
 /obj/effect/ai_node,
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = -2;
+	pixel_y = 1
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "cre" = (
@@ -2131,6 +2160,9 @@
 /obj/item/explosive/grenade/chem_grenade/cleaner,
 /obj/item/explosive/grenade/chem_grenade/cleaner,
 /obj/structure/table,
+/obj/item/prop/mainship/candle/short{
+	pixel_y = 5
+	},
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
 "cGi" = (
@@ -2224,6 +2256,12 @@
 	},
 /turf/open/floor/tile/neutral/full,
 /area/centcom/valhalla)
+"cKU" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 10
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "cMM" = (
 /obj/structure/mirror{
 	dir = 4;
@@ -2256,6 +2294,9 @@
 	pixel_x = 2
 	},
 /obj/effect/ai_node,
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = 2
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "cNB" = (
@@ -2370,6 +2411,15 @@
 	dir = 10
 	},
 /area/centcom/valhalla)
+"cUV" = (
+/obj/structure/window/framed/mainship/hull,
+/obj/effect/forcefield{
+	desc = "You can't get in. Heh.";
+	name = "Blocker"
+	},
+/obj/structure/prop/holidays/string_lights,
+/turf/open/floor,
+/area/tdome)
 "cXT" = (
 /obj/structure/window/framed/colony/reinforced,
 /turf/open/floor/plating,
@@ -2506,6 +2556,12 @@
 /obj/structure/sign/vacuum,
 /turf/closed/wall,
 /area/centcom/valhalla)
+"dhg" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 5
+	},
+/turf/open/floor/plating,
+/area/tdome)
 "dhA" = (
 /obj/item/stack/sheet/metal/small_stack,
 /turf/open/floor/plating/scorched,
@@ -3211,7 +3267,6 @@
 /turf/open/floor/plating,
 /area/centcom/valhalla/exterior)
 "dVr" = (
-/obj/item/ore/iron,
 /obj/structure/barricade/wooden,
 /obj/effect/turf_decal/sandytile/sandyplating,
 /obj/item/toy/plush/moth,
@@ -3541,7 +3596,6 @@
 	},
 /area/centcom/valhalla)
 "eAp" = (
-/obj/item/ore/iron,
 /obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating,
 /area/centcom/valhalla)
@@ -4337,7 +4391,6 @@
 /area/centcom/valhalla)
 "fNU" = (
 /obj/structure/door_assembly/door_assembly_mhatch,
-/obj/item/ore/iron,
 /turf/open/floor/plating/ground/mars/random/cave,
 /area/centcom/valhalla)
 "fOn" = (
@@ -4646,6 +4699,10 @@
 	pixel_x = -4;
 	pixel_y = 5
 	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = -4;
+	pixel_y = 5
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "gje" = (
@@ -4754,6 +4811,13 @@
 	dir = 6
 	},
 /area/centcom/valhalla)
+"gqk" = (
+/obj/structure/disposalpipe/segment,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor,
+/area/tdome)
 "gri" = (
 /obj/machinery/firealarm{
 	dir = 1
@@ -4990,6 +5054,19 @@
 /obj/effect/spawner/random/engineering/tool,
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"gGD" = (
+/obj/item/a_gift/anything{
+	pixel_x = 1;
+	pixel_y = -4
+	},
+/obj/item/a_gift/anything{
+	pixel_y = 9
+	},
+/obj/item/a_gift/anything{
+	pixel_x = 10
+	},
+/turf/open/floor/podhatch/floor,
+/area/tdome)
 "gGW" = (
 /obj/effect/turf_decal/sandedge/corner{
 	dir = 1
@@ -5045,6 +5122,9 @@
 	pixel_x = 14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 5
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 5
 	},
 /turf/open/floor/tile/cafe,
@@ -5232,6 +5312,7 @@
 /obj/structure/table/wood,
 /obj/item/reagent_containers/food/snacks/soup/milosoup,
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "hda" = (
@@ -5294,6 +5375,10 @@
 	pixel_x = 3
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = 2;
+	pixel_y = 5
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = 2;
 	pixel_y = 5
 	},
@@ -5660,6 +5745,16 @@
 /obj/effect/ai_node,
 /turf/open/floor/tile/neutral/corner,
 /area/centcom/valhalla)
+"hIX" = (
+/obj/structure/window/framed/mainship/hull,
+/obj/effect/forcefield{
+	desc = "You can't get in. Heh.";
+	name = "Blocker"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/prop/holidays/string_lights,
+/turf/open/floor,
+/area/tdome)
 "hJe" = (
 /obj/effect/turf_decal/tile/red,
 /obj/effect/turf_decal/tile/red{
@@ -5874,6 +5969,12 @@
 	},
 /turf/open/floor/mainship/tcomms,
 /area/centcom/valhalla)
+"hXk" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "hXM" = (
 /obj/effect/turf_decal/warning_stripes/box/empty,
 /obj/machinery/vending/engivend/nopower/valhalla,
@@ -5892,6 +5993,13 @@
 	},
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"hZx" = (
+/obj/effect/ai_node,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor,
+/area/tdome)
 "hZN" = (
 /obj/structure/table/reinforced,
 /obj/item/tool/crowbar,
@@ -6412,12 +6520,14 @@
 	},
 /area/centcom/valhalla)
 "iVt" = (
-/obj/item/ore/iron,
-/obj/effect/turf_decal/tile/red{
-	dir = 1
+/obj/structure/table/wood,
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = 5;
+	pixel_y = 4
 	},
-/turf/open/floor/tile/dark/gray,
-/area/centcom/valhalla)
+/obj/effect/spawner/random/food_or_drink/christmas_food,
+/turf/open/floor/wood,
+/area/tdome/tdomeobserve)
 "iWr" = (
 /obj/machinery/door/firedoor{
 	dir = 2
@@ -6436,6 +6546,13 @@
 /obj/effect/landmark/itemspawner/prig,
 /turf/open/floor/plating,
 /area/centcom/valhalla)
+"iWS" = (
+/obj/structure/rack/nometal,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/tdome)
 "iXv" = (
 /obj/machinery/door/airlock/mainship/security/free_access,
 /turf/open/floor/plating,
@@ -7119,6 +7236,11 @@
 /obj/machinery/smartfridge/chemistry/nopower,
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"jVf" = (
+/obj/structure/rack/nometal,
+/obj/effect/spawner/random_set/christmas_costume,
+/turf/open/floor/plating,
+/area/tdome)
 "jVk" = (
 /obj/machinery/optable,
 /obj/effect/decal/cleanable/blood,
@@ -7231,6 +7353,9 @@
 	pixel_x = -13
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 2
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 2
 	},
 /turf/open/floor/tile/cafe,
@@ -7347,6 +7472,7 @@
 /area/centcom/valhalla)
 "keG" = (
 /obj/structure/table,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
 /turf/open/floor/tile/red/yellowfull,
 /area/tdome/tdomeadmin)
 "keP" = (
@@ -7412,6 +7538,12 @@
 /obj/effect/turf_decal/warning_stripes/box,
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"khI" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 9
+	},
+/turf/open/floor/plating,
+/area/tdome)
 "khV" = (
 /obj/machinery/door/airlock/mainship/marine/general/corps{
 	dir = 3
@@ -7664,6 +7796,29 @@
 	dir = 5
 	},
 /area/centcom/valhalla)
+"kCg" = (
+/obj/machinery/igniter,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/obj/item/prop/mainship/candle{
+	pixel_y = 3
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = -12
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = 3;
+	pixel_y = 18
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = -13;
+	pixel_y = 14
+	},
+/turf/open/floor/tile/blue/taupeblue{
+	dir = 4
+	},
+/area/tdome)
 "kCL" = (
 /obj/machinery/vending/snack,
 /obj/structure/sign/securearea{
@@ -7776,6 +7931,12 @@
 /obj/item/tool/stamp/qm,
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
+"kKm" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/tdome)
 "kKv" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/window{
@@ -8060,6 +8221,12 @@
 	},
 /turf/open/floor/tile/neutral/full,
 /area/centcom/valhalla)
+"lmh" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 8
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "lmv" = (
 /obj/item/tool/surgery/hemostat,
 /obj/item/tool/surgery/hemostat,
@@ -8085,6 +8252,10 @@
 	pixel_x = 6
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = -2;
+	pixel_y = 7
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = -2;
 	pixel_y = 7
 	},
@@ -8131,6 +8302,9 @@
 	pixel_x = 14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 2
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 2
 	},
 /turf/open/floor/tile/cafe,
@@ -8429,6 +8603,9 @@
 	pixel_y = 1
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 5
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 5
 	},
 /turf/open/floor/tile/cafe,
@@ -8768,6 +8945,15 @@
 	dir = 10
 	},
 /area/centcom/valhalla)
+"msS" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "mtP" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 6
@@ -8780,6 +8966,27 @@
 	dir = 2
 	},
 /turf/open/floor,
+/area/tdome)
+"muA" = (
+/obj/machinery/igniter,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/obj/item/prop/mainship/candle{
+	pixel_x = 3
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = 11
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = -8
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_y = 14
+	},
+/turf/open/floor/tile/red/redtaupe{
+	dir = 8
+	},
 /area/tdome)
 "muI" = (
 /obj/structure/extinguisher_cabinet,
@@ -8939,6 +9146,10 @@
 	dir = 5
 	},
 /area/centcom/valhalla)
+"mGQ" = (
+/obj/structure/prop/holidays/string_lights,
+/turf/closed/wall/mainship,
+/area/tdome)
 "mHB" = (
 /obj/effect/turf_decal/warning_stripes/thick{
 	dir = 6
@@ -9220,6 +9431,15 @@
 /obj/effect/turf_decal/sandytile/sandyplating,
 /turf/open/floor/plating/airless,
 /area/centcom/valhalla/exterior)
+"nbk" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 8
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "nbQ" = (
 /obj/structure/table,
 /obj/item/storage/toolbox/mechanical,
@@ -9499,6 +9719,10 @@
 	pixel_x = 1;
 	pixel_y = 3
 	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = 1;
+	pixel_y = 3
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "ntE" = (
@@ -9559,6 +9783,22 @@
 	dir = 1
 	},
 /area/centcom/valhalla)
+"nyW" = (
+/obj/item/a_gift/anything{
+	pixel_x = 3;
+	pixel_y = -6
+	},
+/obj/item/a_gift/anything{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/a_gift/anything{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/a_gift/anything,
+/turf/open/floor/podhatch/floor,
+/area/tdome)
 "nze" = (
 /obj/machinery/robotic_cradle,
 /turf/open/floor/mainship/sterile/side{
@@ -9718,6 +9958,11 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/valhalla)
+"nGM" = (
+/obj/machinery/status_display,
+/obj/structure/prop/holidays/string_lights,
+/turf/closed/wall/mainship,
+/area/tdome)
 "nHk" = (
 /obj/structure/extinguisher_cabinet{
 	dir = 4
@@ -9800,6 +10045,17 @@
 /area/centcom/valhalla)
 "nQD" = (
 /obj/machinery/igniter,
+/obj/item/prop/mainship/candle,
+/obj/item/prop/mainship/candle/short{
+	pixel_y = -14
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = -11
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = -12;
+	pixel_y = -10
+	},
 /turf/open/floor/tile/blue/taupeblue{
 	dir = 4
 	},
@@ -10476,6 +10732,12 @@
 "oXf" = (
 /turf/open/floor/plating/ground/mars/random/cave,
 /area/centcom/valhalla/xenocave)
+"oXr" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 6
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "oXK" = (
 /obj/effect/decal/cleanable/cobweb2,
 /obj/machinery/power/smes{
@@ -11110,6 +11372,10 @@
 	pixel_x = -2;
 	pixel_y = 7
 	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = -2;
+	pixel_y = 7
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "qaL" = (
@@ -11532,6 +11798,7 @@
 /obj/structure/table,
 /obj/item/flashlight/lamp,
 /obj/effect/spawner/random/food_or_drink/sugary_snack,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
 /turf/open/floor/grimy,
 /area/centcom/valhalla)
 "qJT" = (
@@ -11680,6 +11947,10 @@
 /obj/item/reagent_containers/food/snacks/rofflewaffles,
 /obj/item/reagent_containers/food/snacks/soup/larvasoup,
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = -3;
+	pixel_y = 7
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = -3;
 	pixel_y = 7
 	},
@@ -11902,6 +12173,10 @@
 	pixel_x = 3;
 	pixel_y = 3
 	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = 3;
+	pixel_y = 3
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "rfV" = (
@@ -12045,6 +12320,15 @@
 	dir = 5
 	},
 /area/centcom/valhalla)
+"rro" = (
+/obj/structure/prop/holidays/string_lights{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "rrZ" = (
 /obj/machinery/photocopier,
 /obj/structure/extinguisher_cabinet{
@@ -12669,6 +12953,10 @@
 	pixel_x = -4;
 	pixel_y = 3
 	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
+	pixel_x = -4;
+	pixel_y = 3
+	},
 /turf/open/floor/tile/cafe,
 /area/centcom/valhalla)
 "soi" = (
@@ -12716,9 +13004,9 @@
 /turf/closed/wall/mainship,
 /area/tdome)
 "sqE" = (
-/obj/item/ore/iron,
-/turf/open/floor/plating/ground/mars/random/cave,
-/area/centcom/valhalla/exterior)
+/obj/structure/prop/holidays/string_lights/corner,
+/turf/closed/wall/mainship,
+/area/tdome)
 "sqZ" = (
 /obj/structure/sign/doors{
 	desc = "A sign that shows there are doors here. There are doors everywhere!";
@@ -12738,7 +13026,6 @@
 /turf/open/floor/tile/dark/gray,
 /area/centcom/valhalla)
 "ssF" = (
-/obj/item/ore/iron,
 /obj/structure/barricade/wooden,
 /turf/open/floor/plating/ground/mars/random/cave,
 /area/centcom/valhalla/exterior)
@@ -12784,6 +13071,9 @@
 /obj/item/reagent_containers/food/snacks/sliceable/pastries/cheesecake,
 /obj/item/reagent_containers/food/snacks/pastries/lemoncakeslice,
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 3
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 3
 	},
 /turf/open/floor/tile/cafe,
@@ -13149,6 +13439,7 @@
 	name = "Thunderdome Flash"
 	},
 /obj/machinery/camera/autoname/thunderdome/hidden,
+/obj/structure/flora/tree/pine/xmas/presents/unlimited,
 /turf/open/floor/podhatch/floor,
 /area/tdome)
 "sYY" = (
@@ -13639,12 +13930,34 @@
 /area/centcom/valhalla)
 "tFt" = (
 /obj/machinery/igniter,
+/obj/item/prop/mainship/candle,
+/obj/item/prop/mainship/candle/short{
+	pixel_x = 13;
+	pixel_y = -2
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = 1;
+	pixel_y = -13
+	},
+/obj/item/prop/mainship/candle/short{
+	pixel_x = 16;
+	pixel_y = -15
+	},
 /turf/open/floor/tile/red/redtaupe{
 	dir = 8
 	},
 /area/tdome)
 "tGL" = (
 /turf/open/floor/podhatch/floor,
+/area/tdome)
+"tHs" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 4
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 8
+	},
+/turf/closed/wall/mainship,
 /area/tdome)
 "tJb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -13681,6 +13994,14 @@
 	},
 /turf/open/floor/grimy,
 /area/centcom/valhalla)
+"tNN" = (
+/obj/structure/rack/nometal,
+/obj/structure/prop/holidays/string_lights{
+	dir = 1
+	},
+/obj/effect/spawner/random_set/christmas_costume,
+/turf/open/floor/plating,
+/area/tdome)
 "tOL" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/tile/brown{
@@ -14099,6 +14420,15 @@
 /obj/effect/landmark/thunderdome/one,
 /turf/open/floor/plating,
 /area/tdome/tdome1)
+"uxS" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 1
+	},
+/obj/structure/prop/holidays/string_lights{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "uze" = (
 /obj/structure/closet/wardrobe/mixed,
 /obj/structure/extinguisher_cabinet{
@@ -14151,6 +14481,10 @@
 	pixel_x = 14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = 3;
+	pixel_y = 2
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = 3;
 	pixel_y = 2
 	},
@@ -14301,6 +14635,10 @@
 	pixel_x = -14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = -2;
+	pixel_y = 7
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = -2;
 	pixel_y = 7
 	},
@@ -14542,6 +14880,9 @@
 	pixel_x = -14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_y = 4
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_y = 4
 	},
 /turf/open/floor/tile/cafe,
@@ -14790,6 +15131,8 @@
 /area/centcom/valhalla)
 "vFf" = (
 /obj/structure/table/reinforced,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
+/obj/effect/spawner/random/food_or_drink/christmas_food,
 /turf/open/floor/tile/white,
 /area/tdome/tdomeobserve)
 "vFG" = (
@@ -15262,6 +15605,9 @@
 	pixel_x = 14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = -3
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = -3
 	},
 /turf/open/floor/tile/cafe,
@@ -15757,6 +16103,12 @@
 /obj/item/tool/stamp/hop,
 /turf/open/floor/wood/broken,
 /area/centcom/valhalla)
+"wKR" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 4
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "wLk" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/tile/dark/gray,
@@ -16212,6 +16564,12 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/valhalla/exterior)
+"xnh" = (
+/obj/structure/prop/holidays/string_lights/corner{
+	dir = 1
+	},
+/turf/closed/wall/mainship,
+/area/tdome)
 "xni" = (
 /obj/machinery/door/firedoor{
 	dir = 2
@@ -16754,6 +17112,10 @@
 	pixel_x = 14
 	},
 /obj/effect/spawner/random/food_or_drink/sugary_snack{
+	pixel_x = 2;
+	pixel_y = 6
+	},
+/obj/effect/spawner/random/food_or_drink/christmas_food{
 	pixel_x = 2;
 	pixel_y = 6
 	},
@@ -17527,14 +17889,14 @@ osF
 xrI
 xrI
 xrI
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
+sqE
+bKL
+bKL
+bKL
+bKL
+bKL
+bKL
+wKR
 lIC
 xrI
 xrI
@@ -17784,14 +18146,14 @@ lIC
 lIC
 lIC
 lIC
-lIC
+mGQ
 xtI
 xtI
 xtI
 xtI
 xtI
 xtI
-xtI
+kKm
 lIC
 xrI
 xrI
@@ -18039,18 +18401,18 @@ lof
 lof
 fLA
 fLA
-lIC
-lIC
-lIC
+sqE
+bKL
+oXr
 xtI
 xtI
 xtI
 xtI
 xtI
 xtI
-xtI
-lIC
-lIC
+dhg
+bKL
+wKR
 lIC
 xrI
 xrI
@@ -18296,7 +18658,7 @@ dIY
 dIY
 dIY
 ubt
-lIC
+mGQ
 meN
 xtI
 gBi
@@ -18307,7 +18669,7 @@ gBi
 gBi
 gBi
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -18553,7 +18915,7 @@ dIY
 dIY
 dIY
 vhr
-lIC
+mGQ
 meN
 xtI
 gBi
@@ -18564,7 +18926,7 @@ gBi
 gBi
 gBi
 xtI
-meN
+tNN
 lIC
 xrI
 xrI
@@ -18810,8 +19172,8 @@ dIY
 dIY
 dIY
 vhr
-lIC
-meN
+mGQ
+jVf
 xtI
 gBi
 gBi
@@ -18821,7 +19183,7 @@ gBi
 gBi
 gBi
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -19067,7 +19429,7 @@ dIY
 dIY
 dIY
 dIY
-mzc
+nGM
 meN
 xtI
 gBi
@@ -19078,7 +19440,7 @@ gBi
 gBi
 gBi
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -19324,7 +19686,7 @@ lIC
 qUt
 rMb
 dIY
-lIC
+mGQ
 meN
 xtI
 gBi
@@ -19335,7 +19697,7 @@ gBi
 gBi
 gBi
 xtI
-meN
+iWS
 lIC
 xrI
 osF
@@ -19581,9 +19943,9 @@ lIC
 uaI
 uaI
 vFf
-lIC
-lIC
-lIC
+xnh
+bpe
+rro
 hGe
 hGe
 hGe
@@ -19591,8 +19953,8 @@ hGe
 hGe
 hGe
 hGe
-lIC
-lIC
+tHs
+lmh
 lIC
 lIC
 lIC
@@ -19839,7 +20201,7 @@ aJX
 wrn
 wrn
 wrn
-mJp
+cUV
 tFt
 pBq
 pBq
@@ -19848,7 +20210,7 @@ dDv
 pBq
 pBq
 pBq
-tFt
+muA
 mJp
 uUF
 kMT
@@ -20096,7 +20458,7 @@ nOQ
 qpT
 wrn
 qpT
-mJp
+cUV
 oHd
 oHd
 lyt
@@ -20105,7 +20467,7 @@ oHd
 oHd
 lyt
 oHd
-oHd
+alG
 mJp
 vnF
 kMT
@@ -20353,7 +20715,7 @@ ped
 aDr
 iZT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -20362,7 +20724,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 kaA
@@ -20610,7 +20972,7 @@ ykJ
 aDr
 gxT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -20619,7 +20981,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 cFt
@@ -20858,16 +21220,16 @@ xrI
 xrI
 lIC
 ibs
-tsg
-tsg
-tsg
+awi
+aXQ
+iVt
 tsg
 mzc
 qvl
 aDr
 iZT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -20876,7 +21238,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 kaA
@@ -21124,7 +21486,7 @@ vuf
 sEd
 wrn
 sEd
-mJp
+cUV
 lyt
 oHd
 aaB
@@ -21133,7 +21495,7 @@ wSO
 wSO
 lzH
 oHd
-lyt
+hZx
 mJp
 tiO
 keG
@@ -21381,12 +21743,12 @@ vuf
 wrn
 wrn
 wrn
-mJp
+cUV
 oHd
 oHd
 vef
 tGL
-tGL
+nyW
 tGL
 daE
 oHd
@@ -21638,7 +22000,7 @@ wrn
 wrn
 wrn
 qsK
-mJp
+cUV
 oHd
 oHd
 vef
@@ -21647,7 +22009,7 @@ sYL
 tGL
 daE
 oHd
-oHd
+alG
 mJp
 beG
 kMT
@@ -21895,12 +22257,12 @@ wrn
 wrn
 wrn
 wrn
-mJp
+cUV
 oHd
 oHd
 vef
 tGL
-tGL
+gGD
 tGL
 daE
 oHd
@@ -22152,7 +22514,7 @@ wrn
 qpT
 wrn
 qpT
-mJp
+cUV
 lyt
 oHd
 onv
@@ -22161,7 +22523,7 @@ kuQ
 kuQ
 sYH
 oHd
-lyt
+hZx
 mJp
 vnF
 keG
@@ -22409,7 +22771,7 @@ wrn
 aDr
 iZT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -22418,7 +22780,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 kaA
@@ -22666,7 +23028,7 @@ wrn
 aDr
 gxT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -22675,7 +23037,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 cFt
@@ -22923,7 +23285,7 @@ wrn
 aDr
 iZT
 aDr
-mJp
+cUV
 oHd
 oHd
 oHd
@@ -22932,7 +23294,7 @@ oHd
 oHd
 oHd
 oHd
-oHd
+alG
 mJp
 eLQ
 kaA
@@ -23156,7 +23518,7 @@ oCB
 ptt
 qCX
 box
-sqE
+sTI
 fmR
 fmR
 fmR
@@ -23180,7 +23542,7 @@ wRc
 sEd
 wrn
 vBB
-fOQ
+hIX
 dNn
 dNn
 dzs
@@ -23189,7 +23551,7 @@ dNn
 dNn
 dzs
 dNn
-dNn
+gqk
 fOQ
 glQ
 oNJ
@@ -23437,7 +23799,7 @@ rxq
 tpZ
 uez
 jla
-mJp
+cUV
 nQD
 slv
 slv
@@ -23446,7 +23808,7 @@ evE
 slv
 slv
 slv
-nQD
+kCg
 mJp
 kMT
 kMT
@@ -23693,9 +24055,9 @@ lIC
 lIC
 lIC
 lIC
-lIC
-lIC
-lIC
+sqE
+uxS
+msS
 bZu
 bZu
 bZu
@@ -23703,8 +24065,8 @@ bZu
 bZu
 bZu
 bZu
-lIC
-lIC
+nbk
+wKR
 lIC
 lIC
 lIC
@@ -23950,7 +24312,7 @@ xrI
 xrI
 xrI
 xrI
-lIC
+mGQ
 meN
 xtI
 uwK
@@ -23961,7 +24323,7 @@ uwK
 uwK
 uwK
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -24207,7 +24569,7 @@ xrI
 xrI
 xrI
 xrI
-mzc
+nGM
 meN
 xtI
 uwK
@@ -24218,7 +24580,7 @@ uwK
 uwK
 uwK
 xtI
-meN
+tNN
 lIC
 xrI
 xrI
@@ -24464,7 +24826,7 @@ xrI
 xrI
 xrI
 xrI
-lIC
+mGQ
 meN
 xtI
 uwK
@@ -24475,7 +24837,7 @@ uwK
 uwK
 uwK
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -24721,8 +25083,8 @@ xrI
 xrI
 xrI
 xrI
-lIC
-meN
+mGQ
+jVf
 xtI
 uwK
 uwK
@@ -24732,7 +25094,7 @@ uwK
 uwK
 uwK
 xtI
-meN
+iWS
 lIC
 xrI
 xrI
@@ -24978,7 +25340,7 @@ xrI
 xrI
 xrI
 xrI
-lIC
+mGQ
 meN
 xtI
 uwK
@@ -24989,7 +25351,7 @@ uwK
 uwK
 uwK
 xtI
-meN
+tNN
 lIC
 xrI
 xrI
@@ -25188,7 +25550,7 @@ fmR
 aMq
 dlQ
 aMq
-awi
+aMq
 gGW
 ieF
 boq
@@ -25235,18 +25597,18 @@ xrI
 wQi
 xrI
 xrI
-lIC
-lIC
-lIC
+xnh
+hXk
+cKU
 xtI
 xtI
 xtI
 xtI
 xtI
 xtI
-xtI
-lIC
-lIC
+khI
+lmh
+lmh
 lIC
 xrI
 xrI
@@ -25494,14 +25856,14 @@ xrI
 xrI
 xrI
 xrI
-lIC
+mGQ
 xtI
 xtI
 xtI
 xtI
 xtI
 xtI
-xtI
+kKm
 lIC
 xrI
 xrI
@@ -25713,7 +26075,7 @@ boq
 ghB
 jvR
 rht
-iVt
+jcx
 wqU
 luM
 mEH
@@ -25751,14 +26113,14 @@ xrI
 xrI
 xrI
 xrI
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
-lIC
+xnh
+hXk
+hXk
+hXk
+hXk
+hXk
+hXk
+lmh
 lIC
 xrI
 xrI
@@ -30327,7 +30689,7 @@ fmR
 fmR
 fmR
 aRf
-awi
+aMq
 aMq
 aMq
 iuC
@@ -30838,7 +31200,7 @@ fmR
 fmR
 fWu
 fmR
-awi
+aMq
 aMq
 aMq
 rxd
@@ -31354,7 +31716,7 @@ fWu
 fWu
 fmR
 fmR
-aXQ
+aLR
 bge
 boq
 boq
