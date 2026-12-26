@@ -92,7 +92,6 @@
 	stack_type = null
 	destroyed_stack_amount = 0
 	hit_sound = "sound/effects/metalhit.ogg"
-	base_icon_state = "concrete"
 	var/health_per_concrete = CAMPAIGN_CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
 	var/acid_nuetralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
 
@@ -125,16 +124,14 @@
 
 /obj/structure/barricade/concrete/cured
 	name = "reinforced concrete barricade"
+	icon = 'icons/obj/structures/concrete_molds.dmi'
+	icon_state = "cade_frame"
+	barricade_flags = null
 	desc = "A hardcrete reinforced barricade, it is immovable without a power loader. Cannot be wired."
-	max_integrity = 3000
+	max_integrity = CONCRETE_BARRICADE_HEALTH
 	soft_armor = list(MELEE = 0, BULLET = 80, LASER = 80, ENERGY = 100, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
 	interaction_flags = INTERACT_OBJ_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED_BYPASS_ANCHOR
 	health_per_concrete = CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
-
-/obj/structure/barricade/concrete/cured/Initialize(mapload, mob/user)
-	. = ..()
-
-
 
 /*----------------------*/
 // SANDBAGS

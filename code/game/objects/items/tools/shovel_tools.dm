@@ -68,7 +68,7 @@
 
 	var/turf/target_turf = target
 
-	if(dirt_amt)
+	if(dirt_amt && !target.GetComponents(/datum/component/concrete))
 		balloon_alert(user, "dumping [dirt_type]")
 		playsound(user.loc, SFX_RUSTLE, 30, 1, 6)
 		if(dirt_type == DIRT_TYPE_SNOW)
@@ -120,12 +120,12 @@
 	return ((dirt_amt > 0) && dirt_type == DIRT_TYPE_CONCRETE)
 
 ///Use concrete to neutralize acid from an object
-/obj/item/tool/shovel/proc/try_remove_acid(acid_nuetralization_cost, mob/user)
+/obj/item/tool/shovel/proc/try_remove_acid(acid_nuetralization_cost, mob/user, atom/target)
 	if(dirt_amt < acid_nuetralization_cost)
 		balloon_alert(user, span_notice("You dont have enough concrete to neutralize the acid. You need [acid_nuetralization_cost] concrete."))
 	else
 		remove_material(acid_nuetralization_cost)
-		remove_acid()
+		target.remove_acid()
 		return
 
 // ///Use concrete to repair an object

@@ -99,5 +99,7 @@
 			qdel(src)
 
 /obj/item/stack/tile/concrete_frame
-
-	turf_type = /turf/open/floor/carpet
+	name = "concrete tile frame"
+	icon = 'icons/obj/structures/concrete_molds.dmi'
+	icon_state = "tile_frame"
+	turf_type = /turf/open/floor/concrete

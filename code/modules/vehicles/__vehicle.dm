@@ -194,3 +194,11 @@
 	. = ..()
 	if(CHECK_BITFIELD(S.smoke_traits, SMOKE_XENO_ACID))
 		take_damage(20 * S.strength, BURN, ACID)
+
+///Returns the slowdown applied to the vehicle when moving through wet concrete
+/obj/vehicle/proc/get_wet_concrete_slowdown()
+	return CONCRETE_WET_VEHICLE_SLOWDOWN
+
+///Returns the speedboost applied to the vehicle when moving over cured concrete
+/obj/vehicle/proc/get_concrete_speedboost()
+	return CONCRETE_VEHICLE_SPEEDBOOST

@@ -471,3 +471,6 @@ GLOBAL_LIST_INIT(strain_list, init_glob_strain_list())
 		return
 	SEND_SIGNAL(src, COMSIG_XENO_SELECTED_REAGENT_CHANGED, selected_reagent, new_reagent_typepath)
 	selected_reagent = new_reagent_typepath
+
+/mob/living/carbon/xenomorph/get_concrete_speedboost()
+	return CONCRETE_CURED_XENO_SPEEDBOOST //None
