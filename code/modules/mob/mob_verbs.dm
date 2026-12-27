@@ -19,10 +19,6 @@
 	var/list/result = examinify.examine(src) // if a tree is examined but no client is there to see it, did the tree ever really exist?
 	var/atom_title = examinify.examine_title(src, thats = TRUE)
 
-	var/examine_signal = SEND_SIGNAL(examinify, COMSIG_MOB_EXAMINATE, src)
-	if(examine_signal)
-		result += examine_signal
-
 	if(length(result))
 		for(var/i in 1 to (length(result) - 1))
 			if(result[i] != EXAMINE_SECTION_BREAK)
@@ -32,6 +28,8 @@
 				if((i == 1) || (i == length(result)) || (result[i - 1] == EXAMINE_SECTION_BREAK))
 					result.Cut(i, i + 1)
 					i--
+
+	SEND_SIGNAL(examinify, COMSIG_MOB_EXAMINATE, src, result)
 
 	var/result_combined = (atom_title ? fieldset_block(atom_title, jointext(result, ""), examinify.boxed_message_style) : custom_boxed_message(examinify.boxed_message_style, jointext(result, "")))
 

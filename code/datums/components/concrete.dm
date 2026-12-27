@@ -1,38 +1,42 @@
 
 /datum/component/concrete
 	var/atom/source
-	var/obj/source_obj
 	var/build_action = CONCRETE_BUILDING1_CONCRETE
-	//Health vars
 	var/repair_cost = 1
 	var/reinforcement_health = 15
-	var/acid_nuetralization_cost = 1 //How much concrete to neutralize acid
+	var/acid_neutralization_cost = 1 //How much concrete to neutralize acid
 	var/interruption_delay = 20 SECONDS //How much additional time does
 	//Complete stage vars
 	var/cured_state = "concrete_0"
-	var/complete_max_integrity = CONCRETE_BARRICADE_HEALTH
 	//Curing halfway vars
 	var/halfway = FALSE
 	var/half_wet_state = "concrete_half_wet"
-	var/halfway_health = 135
 	//Curing Stage vars
 	var/cure_time = 30 SECONDS
 	var/cure_timer
 	var/concrete_cost = 1
 	var/concrete_poured = 0
-	var/curing_health = 15
 	var/poured_state = "concrete_wet"
-	var/poured_icon = 'icons/turf/concrete_tile.dmi'
-	var/poured_health = 90
 	//Reinforcement Stage vars
 	var/reinforcement = /obj/item/stack/rods
 	var/reinforcement_needed = 0
+	var/datum/callback/on_stage_change
+	/*
+	var/list/steps = list(
+		list(
+			curing_time = 10 SECONDS,
+			icon_state = "concrete_0"
+		),
+		list(
 
-/datum/component/concrete/Initialize(atom/component_source, list/connections)
+		)
+	)
+	*/
+
+/datum/component/concrete/Initialize(on_stage_change_callback)
 	. = ..()
-	source = component_source
-	if(istype(source, /obj))
-		source_obj = source
+	source = parent
+	on_stage_change = on_stage_change_callback
 
 /datum/component/concrete/RegisterWithParent()
 	. = ..()
@@ -54,7 +58,6 @@
 /datum/component/concrete/proc/progress_curing()
 	if(halfway)
 		finish_curing()
-		change_health(halfway_health)
 	else
 		halfway_cured()
 
@@ -63,7 +66,6 @@
 	halfway = TRUE
 	source.icon_state = half_wet_state
 	source.base_icon_state = half_wet_state
-	change_health(halfway_health)
 	cure_timer = addtimer(CALLBACK(src, PROC_REF(progress_curing)), (cure_time/2), TIMER_STOPPABLE)
 
 ///This proc pauses the curing process if it is interupted by acid
@@ -78,17 +80,10 @@
 /datum/component/concrete/proc/finish_curing()
 	source.icon_state = cured_state
 	source.base_icon_state = cured_state
-	change_health(complete_max_integrity)
-	build_action = CONCRETE_BUILDING1_CURING
+	build_action = CONCRETE_BUILDING1_BUILT
 	deltimer(cure_timer)
 	cure_timer = null
-
-///This proc finishes the curing process and spawns a cured concrete object
-/datum/component/concrete/proc/change_health(health)
-	if(source_obj)
-		var/health_percentage = source_obj.obj_integrity / source_obj.max_integrity
-		source_obj.max_integrity = curing_health
-		source_obj.obj_integrity = ROUND_UP(health_percentage*curing_health)
+	on_stage_change.Invoke(build_action)
 
 ///Change construction state
 /datum/component/concrete/proc/attempt_construction(action, mob/user, obj/item/item)
@@ -118,10 +113,9 @@
 			to_chat(user,"[source.name] begins curing after [user.name] shovels concrete into it")
 			build_action = CONCRETE_BUILDING1_CURING
 			start_curing()
-			source.icon = poured_icon
 			source.icon_state = poured_state
 			source.base_icon_state = poured_state
-			change_health(poured_health)
+			on_stage_change.Invoke(build_action)
 
 		if(CONCRETE_BUILDING1_REINFORCEMENT)
 			var/obj/item/stack/sheet/stack = item
@@ -135,14 +129,7 @@
 			stack.use(reinforcement_needed)
 			to_chat(user, span_notice("You added the plating!"))
 			build_action = CONCRETE_BUILDING1_CONCRETE
-
-// /datum/component/concrete/proc/progress_construction(action, mob/user, obj/item/item)
-// 	switch(action)
-// 		if(CONCRETE_BUILDING1_CONCRETE)
-
-
-// 		if(CONCRETE_BUILDING1_REINFORCEMENT)
-
+			on_stage_change.Invoke(build_action)
 
 /datum/component/concrete/proc/handle_attack(attackby_source, obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/tool/shovel))
@@ -152,7 +139,7 @@
 			return
 
 		if(source.get_self_acid())
-			shovel.try_remove_acid(acid_nuetralization_cost, user, source)
+			shovel.try_remove_acid(acid_neutralization_cost, user, source)
 
 		if(build_action != CONCRETE_BUILDING1_CONCRETE && build_action != CONCRETE_BUILDING1_CURING)
 			to_chat(user, span_notice("Concrete isn't added at this stage."))
@@ -167,62 +154,47 @@
 		else if(build_action == CONCRETE_BUILDING1_REINFORCEMENT)
 			attempt_construction(CONCRETE_BUILDING1_REINFORCEMENT, user, I)
 
-/datum/component/concrete/proc/examine_info(source)
+/datum/component/concrete/proc/examine_info(examine_source, user, examine_list)
 	SIGNAL_HANDLER
-	var/result = list()
 	if(build_action == CONCRETE_BUILDING1_CURING)
-		result += "It is in the curing stage"
+		examine_list += "\nIt is in the curing stage"
 		if(cure_timer)
-			result += "It has [timeleft(cure_timer)/10] seconds left to dry."
+			examine_list += "\nIt has [timeleft(cure_timer)] [(timeleft(cure_timer) + (halfway ? 0 : cure_time/2))/10] seconds left to dry."
 		else
-			result += "The curing has been interrupted"
+			examine_list += "\nThe curing has been interrupted"
 	if(build_action == CONCRETE_BUILDING1_CONCRETE)
-		result += "It needs [concrete_poured]/[concrete_cost] concrete to progress construction"
+		examine_list += "\nIt needs [concrete_poured]/[concrete_cost] concrete to progress construction"
 	if(build_action == CONCRETE_BUILDING1_REINFORCEMENT)
-		result += "It needs [reinforcement_needed] [reinforcement] to progress construction"
-	return result
+		examine_list += "\nIt needs [reinforcement_needed] [reinforcement] to progress construction"
 
-/datum/component/concrete/barricade_frame
-	poured_icon = 'icons/obj/structures/concrete_molds.dmi'
+/datum/component/concrete/object
+	var/obj/source_obj
+	var/curing_health = 90
+	var/halfway_health = 135
+	var/complete_max_integrity = CONCRETE_BARRICADE_HEALTH
+
+/datum/component/concrete/object/Initialize(on_stage_change)
+	. = ..()
+	source_obj = source
+
+/datum/component/concrete/object/start_curing()
+	..()
+	source_obj.increase_max_integrity(curing_health)
+
+/datum/component/concrete/object/halfway_cured()
+	..()
+	source_obj.increase_max_integrity(halfway_health)
+
+/datum/component/concrete/object/finish_curing()
+	..()
+	source_obj.increase_max_integrity(complete_max_integrity)
+
+/datum/component/concrete/object/barricade_frame
 	poured_state = "cade_frame_wet"
 	half_wet_state = "cade_frame_half_wet"
 	cured_state = "concrete_0"
-	acid_nuetralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
+	acid_neutralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
 	build_action = CONCRETE_BUILDING1_REINFORCEMENT
-
-/datum/component/concrete/barricade_frame/finish_curing()
-	. = ..()
-	var/obj/structure/barricade/concrete/cured/barricade = source
-	barricade.barricade_flags = BARRICADE_DAMAGE_STATES
-
-/datum/component/concrete/tile
-	var/turf/open/floor/concrete/tile
-
-/datum/component/concrete/tile/Initialize(atom/component_source, list/connections)
-	. = ..()
-	tile = source
-
-/datum/component/concrete/tile/RegisterWithParent()
-	. = ..()
-	RegisterSignal(parent, COMSIG_XENOMORPH_ATTACK_TURF, PROC_REF(xeno_attack_tile))
-
-/datum/component/concrete/tile/UnregisterFromParent()
-	. = ..()
-	UnregisterSignal(parent, COMSIG_XENOMORPH_ATTACK_TURF)
-
-/datum/component/concrete/tile/start_curing()
-	. = ..()
-	tile.speed_change = -1
-
-/datum/component/concrete/tile/finish_curing()
-	. = ..()
-	source.icon_state = pick("concrete_0", "concrete_1", "concrete_2")
-	tile.speed_change = 1
-
-/datum/component/concrete/tile/proc/xeno_attack_tile(datum/datum_source, mob/living/carbon/xenomorph/xeno_attacker)
-	SIGNAL_HANDLER
-	if(build_action > CONCRETE_BUILDING1_CONCRETE)
-		xeno_attacker.do_attack_animation(tile, ATTACK_EFFECT_CLAW)
-		xeno_attacker.visible_message(span_danger("\The [xeno_attacker] slashes \the [tile]!"), \
-		span_danger("We slash \the [tile]!"), null, 5)
-		tile.ScrapeAway()
+	reinforcement_needed = 4
+	concrete_cost = 10
+	//cure_time = 120 SECONDS

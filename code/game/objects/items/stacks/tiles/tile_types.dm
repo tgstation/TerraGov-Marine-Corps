@@ -100,6 +100,6 @@
 
 /obj/item/stack/tile/concrete_frame
 	name = "concrete tile frame"
-	icon = 'icons/obj/structures/concrete_molds.dmi'
+	icon = 'icons/turf/concrete_tile.dmi'
 	icon_state = "tile_frame"
 	turf_type = /turf/open/floor/concrete

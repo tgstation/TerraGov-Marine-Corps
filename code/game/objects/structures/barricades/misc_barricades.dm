@@ -93,7 +93,7 @@
 	destroyed_stack_amount = 0
 	hit_sound = "sound/effects/metalhit.ogg"
 	var/health_per_concrete = CAMPAIGN_CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
-	var/acid_nuetralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
+	var/acid_neutralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
 
 /obj/structure/barricade/concrete/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -104,7 +104,7 @@
 			return
 
 		if(get_self_acid())
-			shovel.try_remove_acid(acid_nuetralization_cost)
+			shovel.try_remove_acid(acid_neutralization_cost)
 
 		if(obj_integrity >= max_integrity)
 			return
@@ -122,16 +122,30 @@
 		shovel.remove_material(concrete_transfer)
 		repair_damage(concrete_transfer*health_per_concrete, user)
 
-/obj/structure/barricade/concrete/cured
+/obj/structure/barricade/concrete/curable
 	name = "reinforced concrete barricade"
-	icon = 'icons/obj/structures/concrete_molds.dmi'
 	icon_state = "cade_frame"
+	base_icon_state = "cade_frame"
 	barricade_flags = null
 	desc = "A hardcrete reinforced barricade, it is immovable without a power loader. Cannot be wired."
-	max_integrity = CONCRETE_BARRICADE_HEALTH
-	soft_armor = list(MELEE = 0, BULLET = 80, LASER = 80, ENERGY = 100, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
-	interaction_flags = INTERACT_OBJ_DEFAULT|INTERACT_POWERLOADER_PICKUP_ALLOWED_BYPASS_ANCHOR
+	max_integrity = 15
 	health_per_concrete = CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
+	var/current_dissolvability = WEAK_ACID_STRENGTH
+
+/obj/structure/barricade/concrete/curable/Initialize(mapload, mob/user)
+	. = ..()
+	AddComponent(/datum/component/concrete/object/barricade_frame, CALLBACK(src, PROC_REF(on_stage_change)))
+
+///Handles unique behaviour on construction stage changes
+/obj/structure/barricade/concrete/curable/proc/on_stage_change(build_action)
+	if(build_action == CONCRETE_BUILDING1_BUILT)
+		barricade_flags = BARRICADE_DAMAGE_STATES
+		interaction_flags = INTERACT_CHECK_INCAPACITATED|INTERACT_POWERLOADER_PICKUP_ALLOWED_BYPASS_ANCHOR
+		soft_armor = list(MELEE = 0, BULLET = 80, LASER = 80, ENERGY = 100, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+		current_dissolvability = STRONG_ACID_STRENGTH
+
+/obj/structure/barricade/concrete/curable/dissolvability(acid_strength)
+	return (current_dissolvability < acid_strength) ? 1 : 0.5
 
 /*----------------------*/
 // SANDBAGS

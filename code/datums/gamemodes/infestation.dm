@@ -32,6 +32,9 @@
 
 	RegisterSignal(SSdcs, COMSIG_GLOB_DISK_SEGMENT_COMPLETED, PROC_REF(on_disk_segment_completed))
 
+	for(var/i in GLOB.concrete_mixer_spawns)
+		new /obj/machinery/concrete_mixer(get_turf(i))
+
 	if(!(round_type_flags & MODE_INFESTATION))
 		return
 

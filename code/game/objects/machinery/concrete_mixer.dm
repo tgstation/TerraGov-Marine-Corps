@@ -5,11 +5,7 @@
 	icon_state = "mixer_undeployed_empty"
 	anchored = FALSE
 	density = TRUE
-	use_power = ACTIVE_POWER_USE
 	wrenchable = TRUE
-	active_power_usage = 500
-	machine_max_charge = 30000
-	machine_current_charge = 30000
 	var/max_cement = 60
 	var/mixed_cement = 0
 	var/dry_cement = 0
@@ -40,8 +36,6 @@
 	if(dry_cement)
 		. += "There's unmixed cement inside."
 	. += "There's [mixed_cement + dry_cement] units of cement inside"
-	. += "It has [machine_current_charge]/[machine_max_charge]W of power"
-
 
 /obj/machinery/concrete_mixer/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -166,7 +160,6 @@
 	if(!can_mix())
 		return
 
-	use_power(active_power_usage)
 	playsound(loc, 'sound/machines/ping.ogg', 25, 1, MEDIUM_SOUND_RANGE)
 
 	start_processing()

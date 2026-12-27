@@ -40,6 +40,12 @@
 		personal_statistics.times_repaired++
 	obj_integrity += repair_amount
 
+///Increase max integrity taking into account existing damage
+/obj/proc/increase_max_integrity(new_integrity, mob/user)
+	var/health_percentage = obj_integrity / max_integrity
+	max_integrity = new_integrity
+	obj_integrity = ROUND_UP(health_percentage*new_integrity)
+
 ///the sound played when the obj is damaged.
 /obj/proc/play_attack_sound(damage_amount, damage_type = BRUTE, damage_flag = 0)
 	if(hit_sound)

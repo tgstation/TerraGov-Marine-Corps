@@ -552,3 +552,12 @@
 /obj/effect/landmark/corrupted_larva/Initialize(mapload)
 	GLOB.corrupted_larva_spawns += src
 	return ..()
+
+/obj/effect/landmark/concrete_mixer
+	name = "Concrete mixer landmark"
+	icon = 'icons/obj/machines/concrete_mixer.dmi'
+	icon_state = "mixer_undeployed_empty"
+
+/obj/effect/landmark/concrete_mixer/Initialize(mapload)
+	GLOB.concrete_mixer_spawns += src
+	return ..()
