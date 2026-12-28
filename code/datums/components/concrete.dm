@@ -41,13 +41,13 @@
 /datum/component/concrete/RegisterWithParent()
 	. = ..()
 	RegisterSignal(parent, COMSIG_ATOM_ATTACKBY, PROC_REF(handle_attack))
-	RegisterSignal(parent, COMSIG_ATOM_GET_SELF_ACID, PROC_REF(pause_curing))
+	RegisterSignal(parent, COMSIG_XENOABILITY_ACID, PROC_REF(pause_curing))
 	RegisterSignal(parent, COMSIG_MOB_EXAMINATE, PROC_REF(examine_info))
 
 /datum/component/concrete/UnregisterFromParent()
 	. = ..()
 	UnregisterSignal(parent, COMSIG_ATOM_ATTACKBY)
-	UnregisterSignal(parent, COMSIG_ATOM_GET_SELF_ACID)
+	UnregisterSignal(parent, COMSIG_XENOABILITY_ACID)
 	UnregisterSignal(parent, COMSIG_MOB_EXAMINATE)
 
 ///This proc starts the curing process for the concrete
@@ -140,8 +140,9 @@
 
 		if(source.get_self_acid())
 			shovel.try_remove_acid(acid_neutralization_cost, user, source)
+			return
 
-		if(build_action != CONCRETE_BUILDING1_CONCRETE && build_action != CONCRETE_BUILDING1_CURING)
+		if(build_action > CONCRETE_BUILDING1_CONCRETE)
 			to_chat(user, span_notice("Concrete isn't added at this stage."))
 			return
 
@@ -159,11 +160,12 @@
 	if(build_action == CONCRETE_BUILDING1_CURING)
 		examine_list += "\nIt is in the curing stage"
 		if(cure_timer)
-			examine_list += "\nIt has [timeleft(cure_timer)] [(timeleft(cure_timer) + (halfway ? 0 : cure_time/2))/10] seconds left to dry."
-		else
-			examine_list += "\nThe curing has been interrupted"
+			if(timeleft(cure_timer))
+				examine_list += "\nIt has [(timeleft(cure_timer) + (halfway ? 0 : cure_time/2))/10] seconds left to dry."
+			else
+				examine_list += "\nThe curing has been interrupted"
 	if(build_action == CONCRETE_BUILDING1_CONCRETE)
-		examine_list += "\nIt needs [concrete_poured]/[concrete_cost] concrete to progress construction"
+		examine_list += "\nIt has [concrete_poured]/[concrete_cost] concrete needed to progress construction"
 	if(build_action == CONCRETE_BUILDING1_REINFORCEMENT)
 		examine_list += "\nIt needs [reinforcement_needed] [reinforcement] to progress construction"
 

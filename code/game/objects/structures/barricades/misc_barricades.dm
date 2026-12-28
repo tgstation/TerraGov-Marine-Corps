@@ -92,7 +92,10 @@
 	stack_type = null
 	destroyed_stack_amount = 0
 	hit_sound = "sound/effects/metalhit.ogg"
+	acid_blocks_interaction = FALSE
+	///How much health is regained per concret applied
 	var/health_per_concrete = CAMPAIGN_CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
+	///How much concrete is needed to neutralize acid
 	var/acid_neutralization_cost = CONCRETE_BARRICADE_ACID_NEUTRALIZATION_COST
 
 /obj/structure/barricade/concrete/attackby(obj/item/I, mob/user, params)

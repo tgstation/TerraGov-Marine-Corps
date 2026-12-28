@@ -766,6 +766,8 @@ GLOBAL_LIST_INIT(xeno_resin_costs, list(
 	new current_acid_type(get_turf(A), A, A.dissolvability(current_acid_type::acid_strength))
 	succeed_activate(ability_cost * A.dissolvability(current_acid_type::acid_strength) > 0 ? ability_cost / A.dissolvability(current_acid_type::acid_strength) : ability_cost)
 
+	SEND_SIGNAL(A, COMSIG_XENOABILITY_ACID, xeno_owner)
+
 	if(!isturf(A))
 		log_combat(xeno_owner, A, "spat on", addition="with corrosive acid")
 	xeno_owner.visible_message(span_xenowarning("\The [xeno_owner] vomits globs of vile stuff all over \the [A]. It begins to sizzle and melt under the bubbling mess of acid!"), \

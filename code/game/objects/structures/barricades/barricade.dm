@@ -23,6 +23,8 @@
 	var/build_state = BARRICADE_FIRM
 	///The skill level for maintaining this barricade
 	var/skill_level = SKILL_ENGINEER_METAL
+	///Whether it can be interacted with after acid is applied
+	var/acid_blocks_interaction = TRUE
 
 /obj/structure/barricade/Initialize(mapload, mob/user)
 	. = ..()

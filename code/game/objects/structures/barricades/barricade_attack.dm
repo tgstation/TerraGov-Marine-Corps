@@ -42,7 +42,7 @@
 	if(.)
 		return
 
-	if(get_self_acid())
+	if(get_self_acid() && acid_blocks_interaction)
 		balloon_alert(user, "it's melting!")
 		return TRUE
 
