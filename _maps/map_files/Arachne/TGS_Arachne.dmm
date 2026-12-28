@@ -14580,6 +14580,12 @@
 /obj/effect/ai_node,
 /turf/open/floor/mainship/research,
 /area/mainship/medical/upper_medical)
+"lev" = (
+/obj/effect/landmark/concrete_mixer,
+/turf/open/floor/mainship/orange{
+	dir = 6
+	},
+/area/mainship/hallways/hangar)
 "lfk" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden{
@@ -37254,7 +37260,7 @@ htw
 fsO
 wQY
 rLk
-dmG
+lev
 cSI
 mPK
 mFV

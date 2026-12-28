@@ -29,10 +29,11 @@
 					result.Cut(i, i + 1)
 					i--
 
+	SEND_SIGNAL(examinify, COMSIG_MOB_EXAMINATE, src, result)
+
 	var/result_combined = (atom_title ? fieldset_block(atom_title, jointext(result, ""), examinify.boxed_message_style) : custom_boxed_message(examinify.boxed_message_style, jointext(result, "")))
 
 	to_chat(src, span_infoplain(result_combined))
-	SEND_SIGNAL(src, COMSIG_MOB_EXAMINATE, examinify)
 
 /mob/verb/mode()
 	set name = "Activate Held Object"

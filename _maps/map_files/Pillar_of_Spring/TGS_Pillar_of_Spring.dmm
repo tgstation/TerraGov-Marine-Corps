@@ -18436,6 +18436,10 @@
 "wOa" = (
 /turf/open/floor/plating/mainship,
 /area/mainship/shipboard/brig)
+"wOx" = (
+/obj/effect/landmark/concrete_mixer,
+/turf/open/floor/mainship/mono,
+/area/mainship/hallways/hangar)
 "wPe" = (
 /obj/machinery/light/mainship{
 	dir = 1
@@ -50763,7 +50767,7 @@ rrp
 tzk
 dpY
 dEC
-eAd
+wOx
 tyN
 uxC
 uKp

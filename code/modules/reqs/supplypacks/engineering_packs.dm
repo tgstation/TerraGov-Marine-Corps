@@ -11,6 +11,12 @@ ENGINEERING
 	cost = 200
 	containertype = null
 
+/datum/supply_packs/engineering/concrete_mixer
+	name = "Concrete mixer"
+	contains = list(/obj/machinery/concrete_mixer)
+	cost = 300
+	containertype = null
+
 /datum/supply_packs/engineering/sandbags
 	name = "50 empty sandbags"
 	contains = list(/obj/item/stack/sandbags_empty/full)
@@ -25,6 +31,11 @@ ENGINEERING
 	name = "50 plasteel sheets"
 	contains = list(/obj/item/stack/sheet/plasteel/large_stack)
 	cost = 400
+
+/datum/supply_packs/engineering/concrete
+	name = "Concrete bag"
+	contains = list(/obj/item/concrete_bag)
+	cost = 80
 
 /datum/supply_packs/engineering/glass50
 	name = "50 glass sheets"

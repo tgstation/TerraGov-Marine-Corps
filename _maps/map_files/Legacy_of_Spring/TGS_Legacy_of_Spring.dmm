@@ -23364,6 +23364,18 @@
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer1,
 /turf/open/floor/prison/kitchen,
 /area/mainship/living/grunt_rnr)
+"irU" = (
+/obj/effect/turf_decal/trimline/yellow/warning,
+/obj/effect/turf_decal/trimline/yellow/warning,
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/yellow/warning{
+	dir = 1
+	},
+/obj/effect/landmark/concrete_mixer,
+/turf/open/floor/mainship/floor,
+/area/mainship/hallways/hangar)
 "itA" = (
 /obj/machinery/elevator_control_panel/directional/west{
 	linked_elevator_id = "self_destruct2"
@@ -52503,7 +52515,7 @@ aKo
 xOw
 adN
 ass
-axT
+irU
 aOg
 aRc
 adF

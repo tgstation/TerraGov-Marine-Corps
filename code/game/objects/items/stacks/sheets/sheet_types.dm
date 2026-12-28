@@ -178,9 +178,10 @@ GLOBAL_LIST_INIT(wood_radial_images, list(
 	"barricade" = image('icons/obj/structures/barricades/misc.dmi', icon_state = "wooden"),
 	"chair" = image('icons/obj/objects.dmi', icon_state = "wooden_chair"),
 	"tile" = image('icons/obj/stack_objects.dmi', icon_state = "tile-wood"),
-	"crate" = image('icons/obj/structures/crates.dmi', icon_state = "secure_crate")
+	"crate" = image('icons/obj/structures/crates.dmi', icon_state = "secure_crate"),
+	"concrete tile frame" = image('icons/turf/concrete_tile.dmi', icon_state = "tile_frame"),
+	"concrete barricade frame" = image('icons/obj/structures/barricades/concrete.dmi', icon_state = "cade_frame_wet")
 	))
-
 
 /obj/item/stack/sheet/wood
 	name = "wooden plank"
@@ -194,6 +195,7 @@ GLOBAL_LIST_INIT(wood_radial_images, list(
 GLOBAL_LIST_INIT(wood_recipes, list ( \
 	/obj/item/clothing/shoes/sandal = new /datum/stack_recipe("pair of wooden sandals", /obj/item/clothing/shoes/sandal, 1), \
 	/obj/item/stack/tile/wood = new /datum/stack_recipe("wood floor tile", /obj/item/stack/tile/wood, 1, 4, 20), \
+	/obj/item/stack/tile/concrete_frame = new /datum/stack_recipe("concrete tile frame", /obj/item/stack/tile/concrete_frame, 1, 4, 20), \
 	/*
 	/obj/item/frame/table/wood = new /datum/stack_recipe("table parts", /obj/item/frame/table/wood, 2), \ //why is this commented out xander??
 	*/
@@ -201,6 +203,7 @@ GLOBAL_LIST_INIT(wood_recipes, list ( \
 	/obj/structure/barricade/wooden = new /datum/stack_recipe("wooden barricade", /obj/structure/barricade/wooden, 5, time = 5 SECONDS, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_CHECK_DIRECTION | CRAFT_ON_SOLID_GROUND), \
 	/obj/structure/mineral_door/wood = new /datum/stack_recipe("wooden door", /obj/structure/mineral_door/wood, 10, time = 2 SECONDS, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
 	/obj/structure/closet/coffin = new /datum/stack_recipe("coffin", /obj/structure/closet/coffin, 5, time = 1.5 SECONDS, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF | CRAFT_ON_SOLID_GROUND), \
+	/obj/structure/barricade/concrete/curable = new /datum/stack_recipe("concrete barricade", /obj/structure/barricade/concrete/curable, 5, time = 3 SECONDS, crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_CHECK_DIRECTION | CRAFT_ON_SOLID_GROUND), \
 	/obj/item/weapon/baseballbat = new /datum/stack_recipe("baseball bat", /obj/item/weapon/baseballbat, 10, time = 2 SECONDS, crafting_flags = NONE), \
 	/obj/structure/largecrate/packed = new /datum/stack_recipe("wooden crate", /obj/structure/largecrate/packed, 5, time = 2 SECONDS, crafting_flags = NONE) \
 	))
@@ -231,6 +234,10 @@ GLOBAL_LIST_INIT(wood_recipes, list ( \
 			create_object(user, GLOB.wood_recipes[/obj/item/stack/tile/wood], 1)
 		if("crate")
 			create_object(user, GLOB.wood_recipes[/obj/structure/largecrate/packed], 1)
+		if("concrete tile frame")
+			create_object(user, GLOB.wood_recipes[/obj/item/stack/tile/concrete_frame], 1)
+		if("concrete barricade frame")
+			create_object(user, GLOB.wood_recipes[/obj/structure/barricade/concrete/curable], 1)
 
 	return FALSE
 

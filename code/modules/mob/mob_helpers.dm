@@ -481,3 +481,11 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 ///Returns the slowdown applied to the mob when moving through liquids like water
 /mob/proc/get_liquid_slowdown()
 	return MOB_WATER_SLOWDOWN
+
+///Returns the slowdown applied to the mob when moving through wet concrete
+/mob/proc/get_wet_concrete_slowdown()
+	return CONCRETE_WET_MOB_SLOWDOWN
+
+///Returns the speedboost applied to the mob when moving over cured concrete
+/mob/proc/get_concrete_speedboost()
+	return CONCRETE_CURED_MOB_SPEEDBOOST

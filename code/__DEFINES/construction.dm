@@ -33,3 +33,8 @@
 //The amount of materials you get from a sheet of mineral like iron/diamond/glass etc
 #define MINERAL_MATERIAL_AMOUNT 2000
 
+//The stages of concrete construction
+#define CONCRETE_BUILDING1_BUILT 0
+#define CONCRETE_BUILDING1_CURING 1
+#define CONCRETE_BUILDING1_CONCRETE 2
+#define CONCRETE_BUILDING1_REINFORCEMENT 3

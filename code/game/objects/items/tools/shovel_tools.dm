@@ -14,7 +14,7 @@
 	attack_verb = list("bashes", "bludgeons", "thrashes", "whacks")
 	var/dirt_overlay = "shovel_overlay"
 	var/folded = FALSE
-	var/dirt_type = NO_DIRT // 0 for no dirt, 1 for brown dirt, 2 for snow, 3 for big red, 4 for basalt(lava-land).
+	var/dirt_type = NO_DIRT
 	var/shovelspeed = 15
 	var/dirt_amt = 0
 	var/dirt_amt_per_dig = 5
@@ -33,19 +33,18 @@
 			I.color = "#EBEBEB"
 		if(DIRT_TYPE_LAVALAND)
 			I.color = "#7A6D6A"
+		if(DIRT_TYPE_CONCRETE)
+			I.color = "#5f5f5f"
 	. += I
 
 /obj/item/tool/shovel/examine(mob/user)
 	. = ..()
 	if(dirt_amt)
-		var/dirt_name = dirt_type == DIRT_TYPE_SNOW ? "snow" : "dirt"
-		. += "It holds [dirt_amt] layer\s of [dirt_name]."
+		. += "It holds [dirt_amt] layer\s of [dirt_type]."
 
 /obj/item/tool/shovel/attack_self(mob/user)
-
 	if(dirt_amt)
-		var/dirt_name = dirt_type == DIRT_TYPE_SNOW ? "snow" : "dirt"
-		balloon_alert(user, "dumping [dirt_name]")
+		balloon_alert(user, "dumping [dirt_type]")
 		if(dirt_type == DIRT_TYPE_SNOW)
 			var/turf/T = get_turf(user.loc)
 			var/obj/item/stack/snow/S = locate() in T
@@ -69,8 +68,8 @@
 
 	var/turf/target_turf = target
 
-	if(dirt_amt)
-		balloon_alert(user, "dumping [dirt_type == DIRT_TYPE_SNOW ? "snow" : "dirt"]")
+	if(dirt_amt && !target.GetComponents(/datum/component/concrete))
+		balloon_alert(user, "dumping [dirt_type]")
 		playsound(user.loc, SFX_RUSTLE, 30, 1, 6)
 		if(dirt_type == DIRT_TYPE_SNOW)
 			var/obj/item/stack/snow/S = locate() in target_turf
@@ -83,7 +82,7 @@
 		return
 
 	var/turfdirt = target_turf.get_dirt_type()
-	if(!turfdirt)
+	if(turfdirt == NO_DIRT)
 		return
 	if(turfdirt == DIRT_TYPE_SNOW)
 		var/turf/open/floor/plating/ground/snow/ST = target_turf
@@ -107,6 +106,30 @@
 	dirt_amt = transf_amt
 	dirt_type = turfdirt
 	update_appearance(UPDATE_ICON)
+
+///Remove material from a shovel
+/obj/item/tool/shovel/proc/remove_material(amount)
+	dirt_amt -= amount
+	if(dirt_amt == 0)
+		dirt_type = NO_DIRT
+		update_appearance(UPDATE_ICON)
+	return
+
+///Does the shovel have conrete? True or false
+/obj/item/tool/shovel/proc/has_concrete()
+	return ((dirt_amt > 0) && dirt_type == DIRT_TYPE_CONCRETE)
+
+///Use concrete to neutralize acid from an object
+/obj/item/tool/shovel/proc/try_remove_acid(acid_nuetralization_cost, mob/user, atom/target)
+	if(dirt_amt < acid_nuetralization_cost)
+		balloon_alert(user, span_notice("You dont have enough concrete to neutralize the acid. You need [acid_nuetralization_cost] concrete."))
+	else
+		remove_material(acid_nuetralization_cost)
+		target.remove_acid()
+
+// ///Use concrete to repair an object
+// /obj/item/tool/shovel/proc/try_repair_object(repair_cost)
+// 	if(dirt_amt)
 
 /obj/item/tool/shovel/spade
 	name = "spade"

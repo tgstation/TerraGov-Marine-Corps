@@ -545,6 +545,9 @@
 /turf/open/ground/grass/weedable/is_weedable()
 	return TRUE
 
+/turf/open/floor/concrete/is_weedable()
+	return FALSE
+
 //The zpass procs exist to be overridden, not directly called
 //use can_z_pass for that
 ///If we'd allow anything to travel into us

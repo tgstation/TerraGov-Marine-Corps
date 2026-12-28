@@ -9820,6 +9820,10 @@
 /obj/machinery/air_alarm,
 /turf/open/floor/wood,
 /area/sulaco/liaison)
+"bUs" = (
+/obj/effect/landmark/concrete_mixer,
+/turf/open/floor/prison/bright_clean,
+/area/sulaco/hangar)
 "bUI" = (
 /obj/effect/turf_decal/warning_stripes/thin{
 	dir = 6
@@ -66191,7 +66195,7 @@ aaa
 nzi
 bFa
 qtW
-aPF
+bUs
 aPF
 aPF
 nav

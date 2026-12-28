@@ -245,6 +245,7 @@
 
 	user.visible_message(span_notice("[user] drops [attached_clamp.loaded] onto [src]."),
 	span_notice("You drop [attached_clamp.loaded] onto [src]."))
+	attached_clamp.loaded.dir = attached_clamp.linked_powerloader.dir
 	attached_clamp.loaded.forceMove(src)
 	attached_clamp.loaded = null
 	playsound(src, 'sound/machines/hydraulics_1.ogg', 40, 1)

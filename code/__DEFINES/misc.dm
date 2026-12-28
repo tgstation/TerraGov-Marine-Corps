@@ -12,11 +12,12 @@
 #define USE_TRACY_PARAMETER "tracy"
 
 //dirt type for each turf types.
-#define NO_DIRT 0
-#define DIRT_TYPE_GROUND 1
-#define DIRT_TYPE_MARS 2
-#define DIRT_TYPE_SNOW 3
-#define DIRT_TYPE_LAVALAND 4
+#define NO_DIRT "nothing"
+#define DIRT_TYPE_GROUND "dirt"
+#define DIRT_TYPE_MARS "red dirt"
+#define DIRT_TYPE_SNOW "snow"
+#define DIRT_TYPE_LAVALAND "ashy dirt"
+#define DIRT_TYPE_CONCRETE "concrete"
 
 ///How many variations of bullethole patterns there are
 #define BULLETHOLE_STATES 10
@@ -122,3 +123,5 @@ GLOBAL_VAR_INIT(global_unique_id, 1)
 
 // shorter way to write as anything
 #define AS as anything
+
+#define CONCRETE_BAG_CAPACITY 20

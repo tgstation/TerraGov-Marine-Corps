@@ -219,6 +219,18 @@
 /obj/effect/xenomorph/acid/proc/on_pickup(obj/item/item, mob/living/carbon/human/human_user)
 	human_user.visible_message(span_danger("Corrosive substances seethe all over [human_user] as [human_user.p_they()] retrieves the acid-soaked [item]!"),
 	span_danger("Corrosive substances burn and seethe all over you upon retrieving the acid-soaked [item]!"))
+	damage_user(human_user)
+	qdel(src)
+
+///Sig handler to show this acid is attached to something
+/obj/effect/xenomorph/acid/proc/on_repair(obj/obj, mob/living/carbon/human/human_user)
+	human_user.visible_message(span_danger("Corrosive substances seethe all over [human_user] as [human_user.p_they()] repair the acid-soaked [obj]!"),
+	span_danger("Corrosive substances burn and seethe all over you upon repairing the acid-soaked [obj]!"))
+	damage_user(human_user)
+	qdel(src)
+
+///Damage user after interacting with acid
+/obj/effect/xenomorph/acid/proc/damage_user(mob/living/carbon/human/human_user)
 	playsound(human_user, SFX_ACID_HIT, 25, FALSE, MEDIUM_SOUND_RANGE)
 	human_user.emote("pain")
 	var/list/affected_limbs = list("l_hand", "r_hand", "l_arm", "r_arm")
@@ -232,7 +244,6 @@
 		limb_count++
 	human_user.UpdateDamageIcon()
 	UPDATEHEALTH(human_user)
-	qdel(src)
 
 /obj/effect/xenomorph/acid/weak
 	name = "weak acid"
