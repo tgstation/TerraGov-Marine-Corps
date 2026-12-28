@@ -126,7 +126,6 @@
 	else
 		remove_material(acid_nuetralization_cost)
 		target.remove_acid()
-		return
 
 // ///Use concrete to repair an object
 // /obj/item/tool/shovel/proc/try_repair_object(repair_cost)

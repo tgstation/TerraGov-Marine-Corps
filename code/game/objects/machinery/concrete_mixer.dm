@@ -6,11 +6,17 @@
 	anchored = FALSE
 	density = TRUE
 	wrenchable = TRUE
+	///How much cement can it hold? Mixed and unmixed cement added together
 	var/max_cement = 60
+	///Usable mixed cement
 	var/mixed_cement = 0
+	///Dry cement/unmixed cement waiting for the machine to run
 	var/dry_cement = 0
+	///Is it running?
 	var/running = FALSE
+	///The timer for the mixer
 	var/mixing_timer
+	///How fast the concrete mixer runs, mixes x concrete per second
 	var/mixing_speed = 5
 
 /obj/machinery/concrete_mixer/update_icon_state()

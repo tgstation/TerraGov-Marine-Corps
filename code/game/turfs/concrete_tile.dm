@@ -41,7 +41,7 @@
 
 	if(isvehicle(arrived))
 		var/obj/vehicle/vehicle = arrived
-		COOLDOWN_INCREMENT(vehicle, cooldown_vehicle_move, ((speed_change > 0) ?  vehicle.get_concrete_speedboost() : vehicle.get_wet_concrete_slowdown()))
+		COOLDOWN_INCREMENT(vehicle, cooldown_vehicle_move, ((speed_change > 0) ?  -vehicle.get_concrete_speedboost() : -vehicle.get_wet_concrete_slowdown()))
 
 ///Handles unique behaviour on construction stage changes
 /turf/open/floor/concrete/proc/on_stage_change(build_state)
@@ -50,7 +50,7 @@
 			speed_change = 1
 			icon_state = pick("concrete_0", "concrete_1", "concrete_2")
 			resistance_flags = PROJECTILE_IMMUNE
-			desc = "A freshly built concrete tile built by military forces, it speeds them up."
+			desc = "A freshly laid concrete tile built by military forces, it speeds them up."
 		if(CONCRETE_BUILDING1_CURING)
 			speed_change = -1
 

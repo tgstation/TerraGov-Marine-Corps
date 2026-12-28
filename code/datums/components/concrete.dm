@@ -2,10 +2,10 @@
 /datum/component/concrete
 	var/atom/source
 	var/build_action = CONCRETE_BUILDING1_CONCRETE
-	var/repair_cost = 1
-	var/reinforcement_health = 15
-	var/acid_neutralization_cost = 1 //How much concrete to neutralize acid
-	var/interruption_delay = 20 SECONDS //How much additional time does
+	///How much concrete to neutralize acid
+	var/acid_neutralization_cost = 1
+	///How much additional time per interruption
+	var/interruption_delay = 20 SECONDS
 	//Complete stage vars
 	var/cured_state = "concrete_0"
 	//Curing halfway vars
@@ -18,20 +18,9 @@
 	var/concrete_poured = 0
 	var/poured_state = "concrete_wet"
 	//Reinforcement Stage vars
-	var/reinforcement = /obj/item/stack/rods
+	var/obj/reinforcement = /obj/item/stack/rods
 	var/reinforcement_needed = 0
 	var/datum/callback/on_stage_change
-	/*
-	var/list/steps = list(
-		list(
-			curing_time = 10 SECONDS,
-			icon_state = "concrete_0"
-		),
-		list(
-
-		)
-	)
-	*/
 
 /datum/component/concrete/Initialize(on_stage_change_callback)
 	. = ..()
@@ -140,6 +129,7 @@
 
 		if(source.get_self_acid())
 			shovel.try_remove_acid(acid_neutralization_cost, user, source)
+			start_curing()
 			return
 
 		if(build_action > CONCRETE_BUILDING1_CONCRETE)
@@ -167,7 +157,7 @@
 	if(build_action == CONCRETE_BUILDING1_CONCRETE)
 		examine_list += "\nIt has [concrete_poured]/[concrete_cost] concrete needed to progress construction"
 	if(build_action == CONCRETE_BUILDING1_REINFORCEMENT)
-		examine_list += "\nIt needs [reinforcement_needed] [reinforcement] to progress construction"
+		examine_list += "\nIt needs [reinforcement_needed] [reinforcement.name] to progress construction"
 
 /datum/component/concrete/object
 	var/obj/source_obj
@@ -199,4 +189,5 @@
 	build_action = CONCRETE_BUILDING1_REINFORCEMENT
 	reinforcement_needed = 4
 	concrete_cost = 10
-	//cure_time = 120 SECONDS
+	cure_time = 180 SECONDS
+	interruption_delay = 120 SECONDS

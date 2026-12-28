@@ -91,7 +91,7 @@
 	soft_armor = list(MELEE = 60, BULLET = 60, LASER = 60, ENERGY = 60, BOMB = 40, BIO = 100, FIRE = 100, ACID = 20)
 	stack_type = null
 	destroyed_stack_amount = 0
-	hit_sound = "sound/effects/metalhit.ogg"
+	hit_sound = SFX_BEHEMOTH_EARTH_PILLAR_HIT
 	acid_blocks_interaction = FALSE
 	///How much health is regained per concret applied
 	var/health_per_concrete = CAMPAIGN_CONCRETE_BARRICADE_HEALTH_REPAIR_PER_CONCRETE
@@ -143,8 +143,9 @@
 /obj/structure/barricade/concrete/curable/proc/on_stage_change(build_action)
 	if(build_action == CONCRETE_BUILDING1_BUILT)
 		barricade_flags = BARRICADE_DAMAGE_STATES
+		base_icon_state = "concrete"
 		interaction_flags = INTERACT_CHECK_INCAPACITATED|INTERACT_POWERLOADER_PICKUP_ALLOWED_BYPASS_ANCHOR
-		soft_armor = list(MELEE = 0, BULLET = 80, LASER = 80, ENERGY = 100, BOMB = 0, BIO = 0, FIRE = 0, ACID = 0)
+		soft_armor.modifyRating(0, 80, 80, 100, 0, 0, 0, 0)
 		current_dissolvability = STRONG_ACID_STRENGTH
 
 /obj/structure/barricade/concrete/curable/dissolvability(acid_strength)
