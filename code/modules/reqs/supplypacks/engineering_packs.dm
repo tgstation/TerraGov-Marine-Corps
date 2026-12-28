@@ -11,6 +11,12 @@ ENGINEERING
 	cost = 200
 	containertype = null
 
+/datum/supply_packs/engineering/concrete_mixer
+	name = "Concrete mixer"
+	contains = list(/obj/machinery/concrete_mixer)
+	cost = 300
+	containertype = null
+
 /datum/supply_packs/engineering/sandbags
 	name = "50 empty sandbags"
 	contains = list(/obj/item/stack/sandbags_empty/full)

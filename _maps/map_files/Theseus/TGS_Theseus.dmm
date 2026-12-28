@@ -9063,6 +9063,10 @@
 	dir = 8
 	},
 /area/mainship/hallways/aft_hallway)
+"eYf" = (
+/obj/effect/landmark/concrete_mixer,
+/turf/open/floor/mainship/cargo,
+/area/mainship/hallways/hangar)
 "eZN" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer1,
@@ -45294,7 +45298,7 @@ kCI
 uJT
 bgb
 ugh
-oer
+eYf
 lvI
 jYh
 bgb
